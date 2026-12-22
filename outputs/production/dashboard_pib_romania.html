@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Dashboard Prognoză PIB România — 2026-Q4</title>
+<style>
+  :root { --bg: #f8fafc; --card: #ffffff; --ink: #0f172a; --muted: #475569; --accent: #1d4ed8; --border: #e2e8f0; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--ink); margin: 0; padding: 24px; line-height: 1.45; }
+  .container { max-width: 1180px; margin: 0 auto; }
+  header { background: linear-gradient(135deg, #0f172a, #1e3a8a); color: #fff; padding: 20px 26px; border-radius: 10px; margin-bottom: 18px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+  header h1 { margin: 0 0 4px 0; font-size: 20px; }
+  header .sub { font-size: 13px; color: #cbd5e1; }
+  .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; margin-bottom: 18px; }
+  .card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 16px 18px; box-shadow: 0 1px 2px rgba(15,23,42,0.04); }
+  .kpi-label { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+  .kpi-val { font-size: 24px; font-weight: 700; color: var(--ink); margin: 4px 0; }
+  .kpi-sub { font-size: 12px; color: var(--muted); }
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 18px; }
+  .full-row { margin-bottom: 18px; }
+  h2 { font-size: 15px; margin: 0 0 10px 0; color: #1e293b; border-bottom: 1px solid var(--border); padding-bottom: 6px; }
+  table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+  th, td { padding: 7px 8px; border-bottom: 1px solid var(--border); text-align: left; }
+  th { background: #f1f5f9; font-weight: 600; color: #334155; }
+  td.num { text-align: right; font-variant-numeric: tabular-nums; }
+  .badge { display: inline-block; padding: 2px 7px; border-radius: 999px; font-size: 11px; font-weight: 600; }
+  .badge-ok, .badge-healthy, .badge-active { background: #dcfce7; color: #166534; }
+  .badge-watch, .badge-draft { background: #fef9c3; color: #854d0e; }
+  .badge-drift_alert, .badge-expired { background: #fee2e2; color: #991b1b; }
+  .note { font-size: 12px; color: var(--muted); margin-top: 8px; }
+  @media (max-width: 900px) { .grid-2 { grid-template-columns: 1fr; } }
+  @media print { body { background: #fff; padding: 8px; } .card { break-inside: avoid; } }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <div>
+      <h1>Prognoza &amp; Nowcasting PIB România — Pipeline Producție v6.0.0</h1>
+      <div class="sub">Vintage Date: <strong>2026-12-13</strong> | Run ID: <strong>#2</strong> | Trimestru țintă: <strong>2026-Q4</strong> (Etapă detectată: <strong>M2</strong>)</div>
+    </div>
+    <div style="text-align:right; font-size:12.5px; color:#e2e8f0;">
+      <div>Ultim PIB realizat INS: <strong>2026-Q3 (2.00% QoQ)</strong></div>
+      <div>Overlay-uri Expert Active: <strong>0</strong></div>
+    </div>
+  </header>
+
+  <section class="kpi-grid">
+    <div class="card">
+      <div class="kpi-label">Nowcast 2026-Q4 (QoQ SCA)</div>
+      <div class="kpi-val">0.49%</div>
+      <div class="kpi-sub">Model Pur: 0.49% | Δ Expert: +0.00 pp</div>
+    </div>
+    <div class="card">
+      <div class="kpi-label">Prognoză Anuală PIB (%)</div>
+      <div class="kpi-val">-0.07% <span style="font-size:14px;color:#64748b;">(2026)</span></div>
+      <div class="kpi-sub">2027: <strong>3.08%</strong> | 2028: <strong>2.61%</strong> | Carry-Over 2027: 1.41 pp</div>
+    </div>
+    <div class="card">
+      <div class="kpi-label">Growth-at-Risk (2026-Q4)</div>
+      <div class="kpi-val">35.7% <span style="font-size:13px;color:#64748b;">P(PIB &lt; 0)</span></div>
+      <div class="kpi-sub">VaR 5%: -3.40% | Mediana P50: 0.66% | Kupiec VaR5% p=0.810</div>
+    </div>
+    <div class="card">
+      <div class="kpi-label">Monitorizare Drift &amp; Vintage</div>
+      <div class="kpi-val"><span class="badge badge-healthy">HEALTHY</span></div>
+      <div class="kpi-sub">Serii SQLite: 411 (517,164 obs) | Alerte revizii: 0</div>
+    </div>
+  </section>
+
+  <section class="card full-row">
+    <h2>1. Traiectoria Trimestrială PIB QoQ (%) — Realizat vs. Prognoze, Benzi BVAR P10–P90 și Scenarii EA20</h2>
+    <svg viewBox="0 0 760 290" width="100%" height="auto" role="img" aria-label="Traiectorie PIB QoQ">
+<line x1="54" y1="238.0" x2="736" y2="238.0" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="3,3"/>
+<text x="46" y="242.0" font-size="10" text-anchor="end" fill="#475569">-3.0%</text>
+<line x1="54" y1="195.2" x2="736" y2="195.2" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="3,3"/>
+<text x="46" y="199.2" font-size="10" text-anchor="end" fill="#475569">-1.5%</text>
+<line x1="54" y1="152.4" x2="736" y2="152.4" stroke="#64748b" stroke-width="1"/>
+<text x="46" y="156.4" font-size="10" text-anchor="end" fill="#475569">0.0%</text>
+<line x1="54" y1="109.6" x2="736" y2="109.6" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="3,3"/>
+<text x="46" y="113.6" font-size="10" text-anchor="end" fill="#475569">1.5%</text>
+<line x1="54" y1="66.8" x2="736" y2="66.8" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="3,3"/>
+<text x="46" y="70.8" font-size="10" text-anchor="end" fill="#475569">3.0%</text>
+<line x1="54" y1="24.0" x2="736" y2="24.0" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="3,3"/>
+<text x="46" y="28.0" font-size="10" text-anchor="end" fill="#475569">4.5%</text>
+<rect x="426.9" y="24" width="309.1" height="214" fill="#f1f5f9" opacity="0.8"/>
+<polygon points="395.0,95.3 432.9,58.0 470.8,62.1 508.7,64.6 546.6,60.0 584.4,53.7 622.3,57.7 660.2,61.8 698.1,51.0 736.0,46.5 736.0,211.9 698.1,208.8 660.2,211.1 622.3,214.1 584.4,214.6 546.6,225.2 508.7,217.4 470.8,217.3 432.9,215.1 395.0,95.3" fill="#93c5fd" opacity="0.28"/>
+<polyline fill="none" stroke="#0f172a" stroke-width="2.4" points="54.0,158.1 91.9,149.5 129.8,123.9 167.7,149.5 205.6,135.3 243.4,161.0 281.3,195.2 319.2,158.1 357.1,146.7 395.0,95.3"/>
+<polyline fill="none" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="4,3" points="395.0,95.3 432.9,144.2 470.8,153.0 508.7,153.0 546.6,150.2 584.4,148.5 622.3,138.8 660.2,129.7 698.1,127.1 736.0,130.6"/>
+<polyline fill="none" stroke="#16a34a" stroke-width="1.5" stroke-dasharray="4,3" points="395.0,95.3 432.9,134.7 470.8,128.8 508.7,123.2 546.6,125.2 584.4,127.5 622.3,129.8 660.2,137.5 698.1,137.6 736.0,139.2"/>
+<polyline fill="none" stroke="#1d4ed8" stroke-width="2.6" points="395.0,95.3 432.9,138.4 470.8,128.0 508.7,137.9 546.6,138.0 584.4,134.6 622.3,135.5 660.2,132.6 698.1,128.4 736.0,129.1"/>
+<polyline fill="none" stroke="#d97706" stroke-width="2.2" stroke-dasharray="5,3" points="395.0,95.3 432.9,138.4 470.8,128.0 508.7,137.9 546.6,138.0 584.4,134.6 622.3,135.5 660.2,132.6 698.1,128.4 736.0,129.1"/>
+<text x="54.0" y="268" font-size="9.5" text-anchor="middle" fill="#475569">2024-Q2</text>
+<text x="129.8" y="268" font-size="9.5" text-anchor="middle" fill="#475569">2024-Q4</text>
+<text x="205.6" y="268" font-size="9.5" text-anchor="middle" fill="#475569">2025-Q2</text>
+<text x="281.3" y="268" font-size="9.5" text-anchor="middle" fill="#475569">2025-Q4</text>
+<text x="357.1" y="268" font-size="9.5" text-anchor="middle" fill="#475569">2026-Q2</text>
+<text x="395.0" y="268" font-size="9.5" text-anchor="middle" fill="#475569">2026-Q3</text>
+<text x="432.9" y="268" font-size="9.5" text-anchor="middle" fill="#475569">2026-Q4</text>
+<text x="508.7" y="268" font-size="9.5" text-anchor="middle" fill="#475569">2027-Q2</text>
+<text x="584.4" y="268" font-size="9.5" text-anchor="middle" fill="#475569">2027-Q4</text>
+<text x="660.2" y="268" font-size="9.5" text-anchor="middle" fill="#475569">2028-Q2</text>
+<text x="736.0" y="268" font-size="9.5" text-anchor="middle" fill="#475569">2028-Q4</text>
+<circle cx="432.9" cy="138.4" r="3.2" fill="#1d4ed8"/>
+<circle cx="470.8" cy="128.0" r="3.2" fill="#1d4ed8"/>
+<circle cx="508.7" cy="137.9" r="3.2" fill="#1d4ed8"/>
+<circle cx="546.6" cy="138.0" r="3.2" fill="#1d4ed8"/>
+<circle cx="584.4" cy="134.6" r="3.2" fill="#1d4ed8"/>
+<circle cx="622.3" cy="135.5" r="3.2" fill="#1d4ed8"/>
+<circle cx="660.2" cy="132.6" r="3.2" fill="#1d4ed8"/>
+<circle cx="698.1" cy="128.4" r="3.2" fill="#1d4ed8"/>
+<circle cx="736.0" cy="129.1" r="3.2" fill="#1d4ed8"/>
+<rect x="54" y="278" width="10" height="4" fill="#0f172a"/>
+<text x="68" y="282" font-size="9.5" fill="#334155">Realizat INS</text>
+<rect x="166" y="278" width="10" height="4" fill="#1d4ed8"/>
+<text x="180" y="282" font-size="9.5" fill="#334155">Ensemble Pure</text>
+<rect x="278" y="278" width="10" height="4" fill="#d97706"/>
+<text x="292" y="282" font-size="9.5" fill="#334155">Ensemble Final</text>
+<rect x="390" y="278" width="10" height="4" fill="#93c5fd"/>
+<text x="404" y="282" font-size="9.5" fill="#334155">BVAR P10-P90</text>
+<rect x="502" y="278" width="10" height="4" fill="#dc2626"/>
+<text x="516" y="282" font-size="9.5" fill="#334155">Scenariu Advers</text>
+<rect x="614" y="278" width="10" height="4" fill="#16a34a"/>
+<text x="628" y="282" font-size="9.5" fill="#334155">Scenariu Favorabil</text>
+</svg>
+  </section>
+
+  <section class="grid-2">
+    <div class="card">
+      <h2>2. Comparație Multi-Model pentru Nowcast 2026-Q4</h2>
+      <svg viewBox="0 0 520 382" width="100%" height="auto" role="img" aria-label="Comparatie Modele T0">
+<line x1="345.7" y1="16" x2="345.7" y2="358" stroke="#475569" stroke-width="1.2"/>
+<text x="147" y="32.6" font-size="10.5" text-anchor="end" font-weight="400" fill="#1e293b">Bridge_Exp</text>
+<rect x="345.7" y="21.3" width="101.5" height="15.8" rx="2" fill="#0284c7"/>
+<text x="452.2" y="32.6" font-size="10" text-anchor="start" fill="#0f172a">+1.03%</text>
+<text x="147" y="58.9" font-size="10.5" text-anchor="end" font-weight="400" fill="#1e293b">SAR14_Benchmark</text>
+<rect x="345.7" y="47.6" width="84.7" height="15.8" rx="2" fill="#64748b"/>
+<text x="435.5" y="58.9" font-size="10" text-anchor="start" fill="#0f172a">+0.86%</text>
+<text x="147" y="85.2" font-size="10.5" text-anchor="end" font-weight="400" fill="#1e293b">AR1_Benchmark</text>
+<rect x="345.7" y="73.9" width="80.7" height="15.8" rx="2" fill="#64748b"/>
+<text x="431.5" y="85.2" font-size="10" text-anchor="start" fill="#0f172a">+0.82%</text>
+<text x="147" y="111.5" font-size="10.5" text-anchor="end" font-weight="400" fill="#1e293b">U_MIDAS</text>
+<rect x="345.7" y="100.2" width="67.0" height="15.8" rx="2" fill="#0284c7"/>
+<text x="417.7" y="111.5" font-size="10" text-anchor="start" fill="#0f172a">+0.68%</text>
+<text x="147" y="137.9" font-size="10.5" text-anchor="end" font-weight="700" fill="#1e293b">Ensemble_Trimmed</text>
+<rect x="345.7" y="126.5" width="58.5" height="15.8" rx="2" fill="#1d4ed8"/>
+<text x="409.2" y="137.9" font-size="10" text-anchor="start" fill="#0f172a">+0.59%</text>
+<text x="147" y="164.2" font-size="10.5" text-anchor="end" font-weight="400" fill="#1e293b">BVAR_GLP</text>
+<rect x="345.7" y="152.8" width="57.0" height="15.8" rx="2" fill="#0284c7"/>
+<text x="407.8" y="164.2" font-size="10" text-anchor="start" fill="#0f172a">+0.58%</text>
+<text x="147" y="190.5" font-size="10.5" text-anchor="end" font-weight="400" fill="#1e293b">ElasticNet</text>
+<rect x="345.7" y="179.1" width="51.5" height="15.8" rx="2" fill="#0284c7"/>
+<text x="402.2" y="190.5" font-size="10" text-anchor="start" fill="#0f172a">+0.52%</text>
+<text x="147" y="216.8" font-size="10.5" text-anchor="end" font-weight="700" fill="#1e293b">Ensemble_Pure</text>
+<rect x="345.7" y="205.4" width="48.3" height="15.8" rx="2" fill="#1d4ed8"/>
+<text x="399.1" y="216.8" font-size="10" text-anchor="start" fill="#0f172a">+0.49%</text>
+<text x="147" y="243.1" font-size="10.5" text-anchor="end" font-weight="700" fill="#1e293b">Ensemble_Final</text>
+<rect x="345.7" y="231.7" width="48.3" height="15.8" rx="2" fill="#1d4ed8"/>
+<text x="399.1" y="243.1" font-size="10" text-anchor="start" fill="#0f172a">+0.49%</text>
+<text x="147" y="269.4" font-size="10.5" text-anchor="end" font-weight="400" fill="#1e293b">Panel_CEE_ML</text>
+<rect x="345.7" y="258.0" width="46.1" height="15.8" rx="2" fill="#0284c7"/>
+<text x="396.8" y="269.4" font-size="10" text-anchor="start" fill="#0f172a">+0.47%</text>
+<text x="147" y="295.7" font-size="10.5" text-anchor="end" font-weight="700" fill="#1e293b">Ensemble_Causal_InvMSE</text>
+<rect x="345.7" y="284.3" width="38.2" height="15.8" rx="2" fill="#1d4ed8"/>
+<text x="388.9" y="295.7" font-size="10" text-anchor="start" fill="#0f172a">+0.39%</text>
+<text x="147" y="322.0" font-size="10.5" text-anchor="end" font-weight="400" fill="#1e293b">Block_DFM</text>
+<rect x="298.6" y="310.6" width="47.2" height="15.8" rx="2" fill="#0284c7"/>
+<text x="293.6" y="322.0" font-size="10" text-anchor="end" fill="#0f172a">-0.48%</text>
+<text x="147" y="348.3" font-size="10.5" text-anchor="end" font-weight="400" fill="#1e293b">Bridge_GVA</text>
+<rect x="169.8" y="337.0" width="175.9" height="15.8" rx="2" fill="#0284c7"/>
+<text x="164.8" y="348.3" font-size="10" text-anchor="end" fill="#0f172a">-1.78%</text>
+</svg>
+    </div>
+    <div class="card">
+      <h2>3. Convergența RMSE Pseudo-Real-Time (Faza 5, Ex-COVID)</h2>
+      <svg viewBox="0 0 520 260" width="100%" height="auto" role="img" aria-label="Convergenta RMSE Faza 5">
+<line x1="52" y1="212.0" x2="496" y2="212.0" stroke="#e2e8f0" stroke-width="1"/>
+<text x="44" y="216.0" font-size="10" text-anchor="end" fill="#475569">1.22</text>
+<line x1="52" y1="164.0" x2="496" y2="164.0" stroke="#e2e8f0" stroke-width="1"/>
+<text x="44" y="168.0" font-size="10" text-anchor="end" fill="#475569">1.27</text>
+<line x1="52" y1="116.0" x2="496" y2="116.0" stroke="#e2e8f0" stroke-width="1"/>
+<text x="44" y="120.0" font-size="10" text-anchor="end" fill="#475569">1.33</text>
+<line x1="52" y1="68.0" x2="496" y2="68.0" stroke="#e2e8f0" stroke-width="1"/>
+<text x="44" y="72.0" font-size="10" text-anchor="end" fill="#475569">1.38</text>
+<line x1="52" y1="20.0" x2="496" y2="20.0" stroke="#e2e8f0" stroke-width="1"/>
+<text x="44" y="24.0" font-size="10" text-anchor="end" fill="#475569">1.44</text>
+<text x="52.0" y="236" font-size="10.5" font-weight="600" text-anchor="middle" fill="#334155">M1</text>
+<text x="200.0" y="236" font-size="10.5" font-weight="600" text-anchor="middle" fill="#334155">M2</text>
+<text x="348.0" y="236" font-size="10.5" font-weight="600" text-anchor="middle" fill="#334155">M3</text>
+<text x="496.0" y="236" font-size="10.5" font-weight="600" text-anchor="middle" fill="#334155">PRE_FLASH</text>
+<polyline fill="none" stroke="#1d4ed8" stroke-width="2.6" points="52.0,134.9 200.0,144.9 348.0,158.4 496.0,177.7"/>
+<circle cx="52.0" cy="134.9" r="3.0" fill="#1d4ed8"/>
+<circle cx="200.0" cy="144.9" r="3.0" fill="#1d4ed8"/>
+<circle cx="348.0" cy="158.4" r="3.0" fill="#1d4ed8"/>
+<circle cx="496.0" cy="177.7" r="3.0" fill="#1d4ed8"/>
+<rect x="52" y="249" width="9" height="4" fill="#1d4ed8"/>
+<text x="64" y="253" font-size="9" fill="#334155">Ensemble Trimmed</text>
+<polyline fill="none" stroke="#0284c7" stroke-width="2.2" points="52.0,150.3 200.0,130.4 348.0,138.1 496.0,161.8"/>
+<circle cx="52.0" cy="150.3" r="3.0" fill="#0284c7"/>
+<circle cx="200.0" cy="130.4" r="3.0" fill="#0284c7"/>
+<circle cx="348.0" cy="138.1" r="3.0" fill="#0284c7"/>
+<circle cx="496.0" cy="161.8" r="3.0" fill="#0284c7"/>
+<rect x="146" y="249" width="9" height="4" fill="#0284c7"/>
+<text x="158" y="253" font-size="9" fill="#334155">Ensemble InvMSE</text>
+<polyline fill="none" stroke="#16a34a" stroke-width="1.8" points="52.0,95.0 200.0,59.9 348.0,77.1 496.0,114.0"/>
+<circle cx="52.0" cy="95.0" r="3.0" fill="#16a34a"/>
+<circle cx="200.0" cy="59.9" r="3.0" fill="#16a34a"/>
+<circle cx="348.0" cy="77.1" r="3.0" fill="#16a34a"/>
+<circle cx="496.0" cy="114.0" r="3.0" fill="#16a34a"/>
+<rect x="240" y="249" width="9" height="4" fill="#16a34a"/>
+<text x="252" y="253" font-size="9" fill="#334155">Block-DFM</text>
+<polyline fill="none" stroke="#9333ea" stroke-width="1.8" points="52.0,54.3 200.0,100.6 348.0,111.4 496.0,100.2"/>
+<circle cx="52.0" cy="54.3" r="3.0" fill="#9333ea"/>
+<circle cx="200.0" cy="100.6" r="3.0" fill="#9333ea"/>
+<circle cx="348.0" cy="111.4" r="3.0" fill="#9333ea"/>
+<circle cx="496.0" cy="100.2" r="3.0" fill="#9333ea"/>
+<rect x="334" y="249" width="9" height="4" fill="#9333ea"/>
+<text x="346" y="253" font-size="9" fill="#334155">ElasticNet</text>
+<polyline fill="none" stroke="#64748b" stroke-width="2.0" stroke-dasharray="4,3" points="52.0,102.0 200.0,93.6 348.0,93.6 496.0,93.6"/>
+<circle cx="52.0" cy="102.0" r="3.0" fill="#64748b"/>
+<circle cx="200.0" cy="93.6" r="3.0" fill="#64748b"/>
+<circle cx="348.0" cy="93.6" r="3.0" fill="#64748b"/>
+<circle cx="496.0" cy="93.6" r="3.0" fill="#64748b"/>
+<rect x="428" y="249" width="9" height="4" fill="#64748b"/>
+<text x="440" y="253" font-size="9" fill="#334155">AR(1) Benchmark</text>
+</svg>
+    </div>
+  </section>
+
+  <section class="card full-row">
+    <h2>4. Tabel Oficial de Prognoză (2026-Q4 – 2028-Q4)</h2>
+    <table>
+      <thead><tr><th>Trimestru</th><th class="num">Ensemble Pur</th><th class="num">Ensemble Final</th><th class="num">Overlay Δ</th><th class="num">BVAR Necondiționat</th><th class="num">BVAR P10 – P90</th><th class="num">AR(1) Benchmark</th></tr></thead>
+      <tbody><tr><td><strong>2026-Q4</strong></td><td class='num'><strong>0.49%</strong></td><td class='num'><strong>0.49%</strong></td><td class='num'>+0.00</td><td class='num'>0.58%</td><td class='num'>-2.20% .. 3.31%</td><td class='num'>0.82%</td></tr><tr><td><strong>2027-Q1</strong></td><td class='num'><strong>0.85%</strong></td><td class='num'><strong>0.85%</strong></td><td class='num'>+0.00</td><td class='num'>0.36%</td><td class='num'>-2.27% .. 3.16%</td><td class='num'>0.91%</td></tr><tr><td><strong>2027-Q2</strong></td><td class='num'><strong>0.51%</strong></td><td class='num'><strong>0.51%</strong></td><td class='num'>+0.00</td><td class='num'>0.44%</td><td class='num'>-2.28% .. 3.08%</td><td class='num'>0.90%</td></tr><tr><td><strong>2027-Q3</strong></td><td class='num'><strong>0.50%</strong></td><td class='num'><strong>0.50%</strong></td><td class='num'>+0.00</td><td class='num'>0.43%</td><td class='num'>-2.55% .. 3.24%</td><td class='num'>0.90%</td></tr><tr><td><strong>2027-Q4</strong></td><td class='num'><strong>0.62%</strong></td><td class='num'><strong>0.62%</strong></td><td class='num'>+0.00</td><td class='num'>0.57%</td><td class='num'>-2.18% .. 3.46%</td><td class='num'>0.90%</td></tr><tr><td><strong>2028-Q1</strong></td><td class='num'><strong>0.59%</strong></td><td class='num'><strong>0.59%</strong></td><td class='num'>+0.00</td><td class='num'>0.54%</td><td class='num'>-2.16% .. 3.32%</td><td class='num'>0.90%</td></tr><tr><td><strong>2028-Q2</strong></td><td class='num'><strong>0.69%</strong></td><td class='num'><strong>0.69%</strong></td><td class='num'>+0.00</td><td class='num'>0.66%</td><td class='num'>-2.06% .. 3.17%</td><td class='num'>0.90%</td></tr><tr><td><strong>2028-Q3</strong></td><td class='num'><strong>0.84%</strong></td><td class='num'><strong>0.84%</strong></td><td class='num'>+0.00</td><td class='num'>0.83%</td><td class='num'>-1.98% .. 3.55%</td><td class='num'>0.90%</td></tr><tr><td><strong>2028-Q4</strong></td><td class='num'><strong>0.82%</strong></td><td class='num'><strong>0.82%</strong></td><td class='num'>+0.00</td><td class='num'>0.80%</td><td class='num'>-2.08% .. 3.71%</td><td class='num'>0.90%</td></tr></tbody>
+    </table>
+  </section>
+
+  <section class="grid-2">
+    <div class="card">
+      <h2>5. Block-DFM News Decomposition (2026-Q4)</h2>
+      <table>
+        <thead><tr><th>Pas informațional</th><th class="num">Prognoză DFM</th><th class="num">Impact News</th></tr></thead>
+        <tbody><tr><td>RO_Soft_ECFIN (14 ser.)</td><td class='num'>-0.4822%</td><td class='num'>-0.0489 pp</td></tr><tr><td>RO_BCR_PMI (2 ser.)</td><td class='num'>-0.4783%</td><td class='num'>+0.0039 pp</td></tr><tr><td>External_Soft (6 ser.)</td><td class='num'>-0.4757%</td><td class='num'>+0.0026 pp</td></tr><tr><td>RO_Hard_Auto_Elec (4 ser.)</td><td class='num'>-0.5046%</td><td class='num'>-0.0289 pp</td></tr><tr><td>Other_External (2 ser.)</td><td class='num'>-0.4777%</td><td class='num'>+0.0269 pp</td></tr></tbody>
+      </table>
+    </div>
+    <div class="card">
+      <h2>6. Reconciliere MinT pe Utilizări (2026-Q4)</h2>
+      <table>
+        <thead><tr><th>Componentă</th><th class="num">Creștere Reconciliată</th><th class="num">Contribuție (pp)</th></tr></thead>
+        <tbody><tr><td>RO_HH_CONS_QOQ</td><td class='num'>0.98%</td><td class='num'>0.588 pp</td></tr><tr><td>RO_GOV_CONS_QOQ</td><td class='num'>0.38%</td><td class='num'>0.066 pp</td></tr><tr><td>RO_GFCF_QOQ</td><td class='num'>2.88%</td><td class='num'>0.724 pp</td></tr><tr><td>RO_EXP_QOQ</td><td class='num'>-0.06%</td><td class='num'>-0.021 pp</td></tr><tr><td>RO_IMP_QOQ</td><td class='num'>2.15%</td><td class='num'>-0.867 pp</td></tr></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="grid-2">
+    <div class="card">
+      <h2>7. Audit Drift &amp; Validare Statistică (PRE_FLASH, ultimii 8Q vs complet)</h2>
+      <table>
+        <thead><tr><th>Model</th><th class="num">RMSE Full</th><th class="num">RMSE 8Q</th><th class="num">Raport</th><th>MCS 90%</th><th>Status</th></tr></thead>
+        <tbody><tr><td>Ensemble_Trimmed</td><td class='num'>1.2557</td><td class='num'>1.0150</td><td class='num'>0.808</td><td>Da (1.000)</td><td><span class='badge badge-ok'>OK</span></td></tr><tr><td>Ensemble_Causal_InvMSE</td><td class='num'>1.2742</td><td class='num'>0.9915</td><td class='num'>0.778</td><td>Da (0.536)</td><td><span class='badge badge-ok'>OK</span></td></tr><tr><td>Block_DFM</td><td class='num'>1.3300</td><td class='num'>1.0789</td><td class='num'>0.811</td><td>Da (0.523)</td><td><span class='badge badge-ok'>OK</span></td></tr><tr><td>ElasticNet</td><td class='num'>1.3461</td><td class='num'>1.0515</td><td class='num'>0.781</td><td>Da (0.523)</td><td><span class='badge badge-ok'>OK</span></td></tr><tr><td>Bridge_Exp</td><td class='num'>1.3918</td><td class='num'>1.1265</td><td class='num'>0.809</td><td>Da (0.523)</td><td><span class='badge badge-ok'>OK</span></td></tr><tr><td>U_MIDAS</td><td class='num'>1.4745</td><td class='num'>0.9156</td><td class='num'>0.621</td><td>Da (0.112)</td><td><span class='badge badge-ok'>OK</span></td></tr><tr><td>BVAR_GLP</td><td class='num'>1.6258</td><td class='num'>1.2650</td><td class='num'>0.778</td><td>Da (0.112)</td><td><span class='badge badge-ok'>OK</span></td></tr><tr><td>AR1_Benchmark</td><td class='num'>1.3538</td><td class='num'>1.2705</td><td class='num'>0.939</td><td>Da (0.523)</td><td><span class='badge badge-ok'>OK</span></td></tr></tbody>
+      </table>
+      <p class="note">BVAR PIT indica intervale conservatoare la M1-M3 (std ~0.18-0.19) si bias EA20 la PRE_FLASH; in productie BVAR ruleaza neconditionat, iar riscul de coada este raportat prin benzile calibrate GaR.</p>
+    </div>
+    <div class="card">
+      <h2>8. Registru Guvernanță — Expert Judgment Overlay</h2>
+      <table>
+        <thead><tr><th>ID</th><th>Trim.</th><th class="num">Delta</th><th>Cat.</th><th>Status</th><th>Justificare</th></tr></thead>
+        <tbody><tr><td>OVL-2027Q1-FISCAL</td><td>2027-Q1</td><td class='num'>-0.15 pp</td><td>fiscal</td><td><span class='badge badge-draft'>DRAFT</span></td><td>Pachet potential de consolidare fiscala (ajustare cheltuieli curente / taxe indirecte) la inceput de 2027 neinclus inca in seriile lunare istorice.</td></tr><tr><td>OVL-2027Q3-AGRI</td><td>2027-Q3</td><td class='num'>-0.25 pp</td><td>agriculture</td><td><span class='badge badge-draft'>DRAFT</span></td><td>Buffer ilustrativ pentru sensibilitate agro-climatica in T3 (se activeaza doar pe baza rapoartelor agronomice MADR/JRC MARS din vara 2027).</td></tr></tbody>
+      </table>
+      <p class="note">Audit ex-post Value-Added: eșantion evaluat n=0 trimestre.</p>
+    </div>
+  </section>
+</div>
+</body>
+</html>

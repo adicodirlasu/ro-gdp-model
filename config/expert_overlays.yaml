@@ -1,0 +1,25 @@
+# Expert Judgment Overlay Registry (Phase 6 Governance)
+# Protocol rules:
+# 1. Pure quantitative model outputs (`Ensemble_Pure`) are NEVER altered directly in code.
+# 2. Only entries with status: "active" are summed additively into `Ensemble_Final`.
+# 3. `status: "draft"` entries are documented as watchlist scenarios without altering production baseline.
+# 4. Maximum allowed single-overlay magnitude: |delta_pp| <= 3.0 pp (warnings triggered above 1.5 pp).
+
+overlays:
+  - overlay_id: "OVL-2027Q1-FISCAL"
+    target_quarter: "2027-Q1"
+    delta_pp: -0.15
+    category: "fiscal"
+    author: "Macro Forecasting Committee"
+    created_at: "2026-12-07"
+    rationale: "Pachet potential de consolidare fiscala (ajustare cheltuieli curente / taxe indirecte) la inceput de 2027 neinclus inca in seriile lunare istorice."
+    status: "draft"
+
+  - overlay_id: "OVL-2027Q3-AGRI"
+    target_quarter: "2027-Q3"
+    delta_pp: -0.25
+    category: "agriculture"
+    author: "Macro Forecasting Committee"
+    created_at: "2026-12-07"
+    rationale: "Buffer ilustrativ pentru sensibilitate agro-climatica in T3 (se activeaza doar pe baza rapoartelor agronomice MADR/JRC MARS din vara 2027)."
+    status: "draft"

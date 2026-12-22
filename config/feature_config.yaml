@@ -1,0 +1,109 @@
+# Catalog inghetat al caracteristicilor pentru Faza 3 & Faza 4 (Romania GDP Nowcasting & Forecasting)
+# Organizat pe cele 5 blocuri ale Block-DFM + Tinte (VAB & Utilizari)
+
+vintage_date: "2026-12-06"
+covid_window_monthly: ["2020-03", "2020-04", "2020-05", "2020-06"]
+covid_window_quarterly: ["2020-Q2", "2020-Q3", "2020-Q4"]
+
+targets:
+  primary:
+    id: "RO_GDP_QOQ_SCA"
+    series_id: "GDP_B1GQ_CLV_PCH_PRE_SCA"
+    geo: "RO"
+    description: "Crestere PIB real QoQ % (Eurostat SCA)"
+  secondary:
+    - id: "RO_GDP_NON_AGRI_QOQ_SCA"
+      series_id: "INS_RO_GDP_NON_AGRI_QOQ_PCT_SA"
+      geo: "RO"
+      description: "Crestere PIB real non-agricol QoQ % (INS CON104Q Total - Agricultura)"
+    - id: "RO_GDP_INS_QOQ_SA"
+      series_id: "INS_RO_GDP_QOQ_PCT_SA"
+      geo: "RO"
+      description: "Crestere PIB real QoQ % (calculat din INS CON104Q)"
+  gva_components:
+    - {id: "RO_GVA_IND_QOQ", series_id: "GVA_B-E_CLV_PCH_PRE_SCA", geo: "RO"}
+    - {id: "RO_GVA_CONSTR_QOQ", series_id: "GVA_F_CLV_PCH_PRE_SCA", geo: "RO"}
+    - {id: "RO_GVA_TRADE_QOQ", series_id: "GVA_G-I_CLV_PCH_PRE_SCA", geo: "RO"}
+    - {id: "RO_GVA_ITC_QOQ", series_id: "GVA_J_CLV_PCH_PRE_SCA", geo: "RO"}
+    - {id: "RO_GVA_AGRI_QOQ", series_id: "GVA_A_CLV_PCH_PRE_SCA", geo: "RO"}
+    - {id: "RO_GVA_TOTAL_QOQ", series_id: "GVA_TOTAL_CLV_PCH_PRE_SCA", geo: "RO"}
+  expenditure_components:
+    - {id: "RO_HH_CONS_QOQ", series_id: "GDP_P31_S14_S15_CLV_PCH_PRE_SCA", geo: "RO"}
+    - {id: "RO_GOV_CONS_QOQ", series_id: "GDP_P3_S13_CLV_PCH_PRE_SCA", geo: "RO"}
+    - {id: "RO_GFCF_QOQ", series_id: "GDP_P51G_CLV_PCH_PRE_SCA", geo: "RO"}
+    - {id: "RO_EXP_QOQ", series_id: "GDP_P6_CLV_PCH_PRE_SCA", geo: "RO"}
+    - {id: "RO_IMP_QOQ", series_id: "GDP_P7_CLV_PCH_PRE_SCA", geo: "RO"}
+
+blocks:
+  Block_Hard:
+    - {id: "RO_IPI_TOTAL", series_id: "IPI_I21_B-D", geo: "RO", is_sa: true, deflate: "none", transform: "dlog"}
+    - {id: "RO_IPI_MFG", series_id: "IPI_I21_C", geo: "RO", is_sa: true, deflate: "none", transform: "dlog"}
+    - {id: "RO_RETAIL_VOL", series_id: "OD_RO_RETAIL_INDEX", geo: "RO", is_sa: true, deflate: "none", transform: "dlog"}
+    - {id: "RO_CONSTR_PROD", series_id: "OD_RO_CONSTRUCTION_INDEX", geo: "RO", is_sa: true, deflate: "none", transform: "dlog"}
+    - {id: "RO_SERV_B2B_PROD", series_id: "SERV_PROD_I21_H-N_X_K", geo: "RO", is_sa: true, deflate: "none", transform: "dlog"}
+    - {id: "RO_SERV_B2B_TURN", series_id: "SERV_TURN_I21_H-N_X_K", geo: "RO", is_sa: true, deflate: "none", transform: "dlog"}
+    - {id: "RO_SERV_ITC_PROD", series_id: "SERV_PROD_I21_J", geo: "RO", is_sa: true, deflate: "none", transform: "dlog"}
+    - {id: "RO_SERV_POP_TURN", series_id: "OD_RO_SERVICES_POP_INDEX", geo: "RO", is_sa: true, deflate: "none", transform: "dlog"}
+    - {id: "RO_IND_NEW_ORDERS", series_id: "RO_IND_NEW_ORDERS_MFG_I21", geo: "RO", is_sa: false, sa_mode: "mult", easter: false, deflate: "none", transform: "dlog"}
+    - {id: "RO_BLDG_PERMITS", series_id: "PERMITS_I21_BPRM_SQM", geo: "RO", is_sa: false, sa_mode: "mult", easter: false, deflate: "none", transform: "dlog"}
+    - {id: "RO_TOURISM_NIGHTS", series_id: "RO_TOURISM_NIGHTS_TOTAL", geo: "RO", is_sa: false, sa_mode: "mult", easter: true, deflate: "none", transform: "dlog"}
+    - {id: "RO_CAR_REG_NEW", series_id: "autoturisme_noi", geo: "RO", is_sa: false, sa_mode: "mult", easter: false, deflate: "none", transform: "dlog"}
+    - {id: "RO_RE_TX_BUC_IF", series_id: "DERIVED_RE_TX_BUC_IF", geo: "RO", is_sa: false, sa_mode: "mult", easter: true, deflate: "none", transform: "dlog"}
+    - {id: "RO_EXP_GOODS_REAL", series_id: "INS_M_EXP_TOTAL", geo: "RO", is_sa: false, sa_mode: "mult", easter: false, deflate: "EA_HICP", transform: "dlog"}
+    - {id: "RO_IMP_GOODS_REAL", series_id: "INS_M_IMP_TOTAL", geo: "RO", is_sa: false, sa_mode: "mult", easter: false, deflate: "EA_HICP", transform: "dlog"}
+    - {id: "RO_ELEC_LOAD_ADJ", series_id: "load_mwh", geo: "RO", is_sa: false, weather_adj: true, sa_mode: "mult", easter: false, deflate: "none", transform: "dlog"}
+
+  Block_Soft:
+    - {id: "RO_ESI", series_id: "ECFIN_BS-ESI-I", geo: "RO", is_sa: true, deflate: "none", transform: "diff1"}
+    - {id: "RO_CONF_IND", series_id: "ECFIN_BS-ICI-BAL", geo: "RO", is_sa: true, deflate: "none", transform: "diff1"}
+    - {id: "RO_CONF_SERV", series_id: "ECFIN_BS-SCI-BAL", geo: "RO", is_sa: true, deflate: "none", transform: "diff1"}
+    - {id: "RO_CONF_RETAIL", series_id: "ECFIN_BS-RCI-BAL", geo: "RO", is_sa: true, deflate: "none", transform: "diff1"}
+    - {id: "RO_CONF_CONSTR", series_id: "ECFIN_BS-CCI-BAL", geo: "RO", is_sa: true, deflate: "none", transform: "diff1"}
+    - {id: "RO_CONF_CONS", series_id: "ECFIN_BS-CSMCI-BAL", geo: "RO", is_sa: true, deflate: "none", transform: "diff1"}
+    - {id: "RO_EEI", series_id: "ECFIN_EEI", geo: "RO", is_sa: true, deflate: "none", transform: "diff1"}
+    - {id: "RO_BCR_PMI", series_id: "RO_BCR_PMI_MFG", geo: "RO", is_sa: true, deflate: "none", transform: "diff1"}
+    - {id: "RO_CFA_CONF", series_id: "RO_CFA_CONF", geo: "RO", is_sa: false, sa_mode: "add", easter: false, deflate: "none", transform: "diff1"}
+
+  Block_Labor_Prices:
+    - {id: "RO_REAL_WAGE_BILL", series_id: "masa_salariala_neta_reala_proxy_lei_2020", geo: "RO", is_sa: false, sa_mode: "mult", easter: true, deflate: "none", transform: "dlog"}
+    - {id: "RO_EMPLOYEES", series_id: "salariati_persoane", geo: "RO", is_sa: false, sa_mode: "mult", easter: false, deflate: "none", transform: "dlog"}
+    - {id: "RO_UNEMP_SA", series_id: "OD_RO_UNEMPLOYMENT_SA", geo: "RO", is_sa: true, deflate: "none", transform: "diff1"}
+    - {id: "RO_CPI_MOM", series_id: "OD_RO_CPI_INDEX", geo: "RO", is_sa: false, sa_mode: "mult", easter: true, deflate: "none", transform: "dlog"}
+    - {id: "RO_CORE_YOY", series_id: "OD_RO_CORE", geo: "RO", is_sa: true, deflate: "none", transform: "diff1"}
+    - {id: "RO_PPI_YOY", series_id: "OD_RO_PPI", geo: "RO", is_sa: true, deflate: "none", transform: "diff1"}
+
+  Block_Monetary_Fiscal:
+    - {id: "RO_M1_REAL", series_id: "BNR_ANL_M1", geo: "RO", is_sa: false, sa_mode: "mult", easter: false, deflate: "RO_CPI", transform: "dlog"}
+    - {id: "RO_M3_REAL", series_id: "BNR_ANL_M3", geo: "RO", is_sa: false, sa_mode: "mult", easter: false, deflate: "RO_CPI", transform: "dlog"}
+    - {id: "RO_CREDIT_TOTAL_REAL", series_id: "BNR_ANL_AINC", geo: "RO", is_sa: false, sa_mode: "mult", easter: false, deflate: "RO_CPI", transform: "dlog"}
+    - {id: "RO_CREDIT_HH_REAL", series_id: "BNR_IFMCL_G", geo: "RO", is_sa: false, sa_mode: "mult", easter: false, deflate: "RO_CPI", transform: "dlog"}
+    - {id: "RO_CREDIT_CORP_REAL", series_id: "BNR_IFMCL_S", geo: "RO", is_sa: false, sa_mode: "mult", easter: false, deflate: "RO_CPI", transform: "dlog"}
+    - {id: "RO_MF_TVA_REAL", series_id: "MF_BGC_TVA_M", geo: "RO", is_sa: false, sa_mode: "mult", easter: true, deflate: "RO_CPI", transform: "dlog"}
+    - {id: "RO_MF_CAPEX_REAL", series_id: "MF_BGC_CAPITAL_M", geo: "RO", is_sa: false, sa_mode: "mult", easter: false, deflate: "RO_CPI", transform: "dlog"}
+    - {id: "RO_MF_VENITURI_REAL", series_id: "MF_BGC_VENITURI_M", geo: "RO", is_sa: false, sa_mode: "mult", easter: false, deflate: "RO_CPI", transform: "dlog"}
+    - {id: "RO_MF_SOLD_REAL", series_id: "MF_BGC_SOLD_M", geo: "RO", is_sa: false, sa_mode: "add", easter: false, deflate: "RO_CPI", transform: "diff1"}
+    - {id: "RO_ROBOR_3M", series_id: "OD_ROBOR_3M", geo: "RO", is_sa: true, deflate: "none", transform: "diff1"}
+    - {id: "RO_REAL_POLICY_RATE", series_id: "DERIVED_REAL_POLICY_RATE", geo: "RO", is_sa: true, deflate: "none", transform: "diff1"}
+    - {id: "RO_TERM_SPREAD_10Y_1Y", series_id: "FIN_TERM_SPREAD_RO_10Y_1Y_M_AVG", geo: "RO", is_sa: true, deflate: "none", transform: "diff1"}
+    - {id: "RO_REER_BIS", series_id: "BIS_REAL", geo: "RO", is_sa: true, deflate: "none", transform: "dlog"}
+    - {id: "RO_BET_REAL", series_id: "FIN_BET_M_AVG", geo: "RO", is_sa: true, deflate: "RO_CPI", transform: "dlog"}
+    - {id: "RO_FCI_COMPOSITE", series_id: "DERIVED_RO_FCI", geo: "RO", is_sa: true, deflate: "none", transform: "level"}
+
+  Block_External:
+    - {id: "DE_PMI_MFG", series_id: "DE_PMI_MANUFACTURING_SA", geo: "DE", is_sa: true, deflate: "none", transform: "diff1"}
+    - {id: "DE_IFO_CLIMATE", series_id: "DE_IFO_BUSINESS_CLIMATE", geo: "DE", is_sa: true, deflate: "none", transform: "diff1"}
+    - {id: "DE_IFO_EXPECT", series_id: "DE_IFO_EXPECTATIONS", geo: "DE", is_sa: true, deflate: "none", transform: "diff1"}
+    - {id: "DE_ZEW_EXPECT", series_id: "DE_ZEW_EXPECTATIONS", geo: "DE", is_sa: true, deflate: "none", transform: "diff1"}
+    - {id: "EA_ZEW_EXPECT", series_id: "EA_ZEW_EXPECTATIONS", geo: "EA_GROUP_PROVIDER", is_sa: true, deflate: "none", transform: "diff1"}
+    - {id: "DE_ESI", series_id: "ECFIN_BS-ESI-I", geo: "DE", is_sa: true, deflate: "none", transform: "diff1"}
+    - {id: "EA_ESI", series_id: "ECFIN_BS-ESI-I", geo: "EA21", is_sa: true, deflate: "none", transform: "diff1"}
+    - {id: "DE_IPI", series_id: "IPI_I21_B-D", geo: "DE", is_sa: true, deflate: "none", transform: "dlog"}
+    - {id: "EA20_IPI", series_id: "IPI_I21_B-D", geo: "EA20", is_sa: true, deflate: "none", transform: "dlog"}
+    - {id: "GLOBAL_BRENT", series_id: "OD_BRENT", geo: "GLOBAL", is_sa: true, deflate: "none", transform: "dlog"}
+    - {id: "GLOBAL_TTF", series_id: "OD_TTF", geo: "GLOBAL", is_sa: true, deflate: "none", transform: "dlog"}
+    - {id: "US_SP500", series_id: "FIN_SP500_M_AVG", geo: "US", is_sa: true, deflate: "none", transform: "dlog"}
+    - {id: "EA_EURIBOR_3M", series_id: "OD_EURIBOR_3M", geo: "RO", is_sa: true, deflate: "none", transform: "diff1"}
+
+external_quarterly_anchors:
+  - {id: "EA20_GDP_QOQ_SCA", series_id: "GDP_B1GQ_CLV_PCH_PRE_SCA", geo: "EA20"}
+  - {id: "DE_GDP_QOQ_SCA", series_id: "GDP_B1GQ_CLV_PCH_PRE_SCA", geo: "DE"}

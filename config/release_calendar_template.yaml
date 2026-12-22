@@ -1,0 +1,140 @@
+# Calendar operational lunar si trimestrial al comunicatelor macroeconomice (Romania & Extern)
+# Folosit pentru alinierea rularii modelelor (M1, M2, M3, Pre-Semnal) si prevenirea look-ahead bias
+
+monthly_releases:
+  - code: "RO_PMI_MFG"
+    name: "BCR Romania Manufacturing PMI"
+    source: "S&P Global / BCR"
+    typical_lag_days: 1
+    reference_shift_months: -1
+    priority: "P0"
+    block: "Soft"
+
+  - code: "RO_CPI_INS"
+    name: "Indicele Preturilor de Consum (IPC)"
+    source: "INSSE"
+    typical_lag_days: 12
+    reference_shift_months: -1
+    priority: "Available"
+    block: "Prices"
+
+  - code: "RO_BOP_M"
+    name: "Balanta de Plati lunara"
+    source: "BNR"
+    typical_lag_days: 43
+    reference_shift_months: -2
+    priority: "Available"
+    block: "External"
+
+  - code: "RO_BUDGET_EXEC"
+    name: "Executia Bugetului General Consolidat"
+    source: "Ministerul Finantelor"
+    typical_lag_days: 26
+    reference_shift_months: -1
+    priority: "Available"
+    block: "Fiscal"
+
+  - code: "RO_MONETARY_CREDIT"
+    name: "Indicatori monetari (M3, Credit neguvernamental)"
+    source: "BNR / ECB"
+    typical_lag_days: 25
+    reference_shift_months: -1
+    priority: "Available"
+    block: "Monetary"
+
+  - code: "RO_ESI_BSSI"
+    name: "Economic Sentiment Indicator (ESI) & Subindici (RO, EA20, DE)"
+    source: "Eurostat / DG ECFIN (ei_bssi_m_r2)"
+    typical_lag_days: -2
+    reference_shift_months: 0
+    priority: "P0"
+    block: "Soft"
+
+  - code: "RO_UNEMP_M"
+    name: "Rata somajului BIM"
+    source: "INSSE / Eurostat (une_rt_m)"
+    typical_lag_days: 30
+    reference_shift_months: -1
+    priority: "Available"
+    block: "Labor"
+
+  - code: "RO_PPI_M"
+    name: "Indicele Preturilor Productiei Industriale (IPPI)"
+    source: "INSSE / Eurostat (sts_inpp_m)"
+    typical_lag_days: 32
+    reference_shift_months: -1
+    priority: "Available"
+    block: "Prices"
+
+  - code: "RO_RETAIL_M"
+    name: "Cifra de afaceri in comertul cu amanuntul"
+    source: "INSSE / Eurostat (sts_trtu_m)"
+    typical_lag_days: 36
+    reference_shift_months: -2
+    priority: "Available"
+    block: "Hard"
+
+  - code: "RO_IPI_M"
+    name: "Indicele Productiei Industriale (RO, EA20, DE)"
+    source: "INSSE / Eurostat (sts_inpr_m)"
+    typical_lag_days: 42
+    reference_shift_months: -2
+    priority: "Available (RO) / P0 (EA20, DE)"
+    block: "Hard"
+
+  - code: "RO_TRADE_M"
+    name: "Comert international cu bunuri (Export/Import FOB-CIF)"
+    source: "INSSE"
+    typical_lag_days: 40
+    reference_shift_months: -2
+    priority: "Available"
+    block: "External"
+
+  - code: "RO_WAGE_EMP_M"
+    name: "Castig salarial mediu net & Efectiv salariati"
+    source: "INSSE (FOM106D, FOM104D)"
+    typical_lag_days: 43
+    reference_shift_months: -2
+    priority: "Available (Wage) / P0 (Efectiv)"
+    block: "Labor"
+
+  - code: "RO_CONSTR_M"
+    name: "Lucrari de constructii"
+    source: "INSSE / Eurostat (sts_copr_m)"
+    typical_lag_days: 48
+    reference_shift_months: -2
+    priority: "Available"
+    block: "Hard"
+
+  - code: "RO_SERV_B2B_M"
+    name: "Servicii de piata prestate intreprinderilor & populatiei"
+    source: "INSSE / Eurostat (sts_sepr_m / sts_setu_m)"
+    typical_lag_days: 50
+    reference_shift_months: -2
+    priority: "P0 (B2B)"
+    block: "Hard"
+
+quarterly_releases:
+  - code: "EA20_DE_GDP_FLASH"
+    name: "PIB Trimestrial Flash Zona Euro & Germania"
+    source: "Eurostat (namq_10_gdp)"
+    typical_lag_days_after_quarter: 30
+    priority: "P0"
+
+  - code: "RO_GDP_FLASH"
+    name: "PIB Trimestrial Estimare Semnal Romania"
+    source: "INSSE"
+    typical_lag_days_after_quarter: 45
+    priority: "Target"
+
+  - code: "RO_GDP_PROV1"
+    name: "PIB Trimestrial Varianta Provizorie 1 (VAB & Utilizari)"
+    source: "INSSE / Eurostat"
+    typical_lag_days_after_quarter: 67
+    priority: "Target"
+
+  - code: "RO_GDP_PROV2"
+    name: "PIB Trimestrial Varianta Provizorie 2"
+    source: "INSSE / Eurostat"
+    typical_lag_days_after_quarter: 95
+    priority: "Target"

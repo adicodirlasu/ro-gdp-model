@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 440" width="100%" height="auto" font-family="Helvetica, Arial, sans-serif">
+<rect x="0" y="0" width="860" height="440" fill="#ffffff"/>
+<text x="430.0" y="24" font-size="14" font-weight="bold" fill="#0f172a" text-anchor="middle">Convergența RMSE Out-of-Sample pe Fluxul Informațional (2013-Q1 – 2026-Q3, Ex-COVID, n = 52 trimestre)</text>
+<line x1="70" y1="348.0" x2="792" y2="348.0" stroke="#e2e8f0" stroke-width="1"/>
+<text x="60" y="352.0" font-size="11" text-anchor="end" fill="#475569">1.20 pp</text>
+<line x1="70" y1="288.0" x2="792" y2="288.0" stroke="#e2e8f0" stroke-width="1"/>
+<text x="60" y="292.0" font-size="11" text-anchor="end" fill="#475569">1.26 pp</text>
+<line x1="70" y1="228.0" x2="792" y2="228.0" stroke="#e2e8f0" stroke-width="1"/>
+<text x="60" y="232.0" font-size="11" text-anchor="end" fill="#475569">1.32 pp</text>
+<line x1="70" y1="168.0" x2="792" y2="168.0" stroke="#e2e8f0" stroke-width="1"/>
+<text x="60" y="172.0" font-size="11" text-anchor="end" fill="#475569">1.37 pp</text>
+<line x1="70" y1="108.0" x2="792" y2="108.0" stroke="#e2e8f0" stroke-width="1"/>
+<text x="60" y="112.0" font-size="11" text-anchor="end" fill="#475569">1.43 pp</text>
+<line x1="70" y1="48.0" x2="792" y2="48.0" stroke="#e2e8f0" stroke-width="1"/>
+<text x="60" y="52.0" font-size="11" text-anchor="end" fill="#475569">1.49 pp</text>
+<line x1="70.0" y1="48" x2="70.0" y2="348" stroke="#f1f5f9" stroke-width="1"/>
+<text x="70.0" y="368" font-size="11.5" font-weight="bold" text-anchor="middle" fill="#1e293b">M1 (T-60z)</text>
+<line x1="310.7" y1="48" x2="310.7" y2="348" stroke="#f1f5f9" stroke-width="1"/>
+<text x="310.7" y="368" font-size="11.5" font-weight="bold" text-anchor="middle" fill="#1e293b">M2 (T-30z)</text>
+<line x1="551.3" y1="48" x2="551.3" y2="348" stroke="#f1f5f9" stroke-width="1"/>
+<text x="551.3" y="368" font-size="11.5" font-weight="bold" text-anchor="middle" fill="#1e293b">M3 (T0)</text>
+<line x1="792.0" y1="48" x2="792.0" y2="348" stroke="#f1f5f9" stroke-width="1"/>
+<text x="792.0" y="368" font-size="11.5" font-weight="bold" text-anchor="middle" fill="#1e293b">PRE_FLASH (T+42z)</text>
+<polyline fill="none" stroke="#1d4ed8" stroke-width="3.2" points="70.0,238.8 310.7,250.8 551.3,267.1 792.0,290.4"/>
+<circle cx="70.0" cy="238.8" r="4.2" fill="#1d4ed8" stroke="#ffffff" stroke-width="1.2"/>
+<circle cx="310.7" cy="250.8" r="4.2" fill="#1d4ed8" stroke="#ffffff" stroke-width="1.2"/>
+<circle cx="551.3" cy="267.1" r="4.2" fill="#1d4ed8" stroke="#ffffff" stroke-width="1.2"/>
+<circle cx="792.0" cy="290.4" r="4.2" fill="#1d4ed8" stroke="#ffffff" stroke-width="1.2"/>
+<text x="786.0" y="282.4" font-size="10.5" font-weight="bold" fill="#1d4ed8" text-anchor="end">1.256</text>
+<polyline fill="none" stroke="#0284c7" stroke-width="2.6" points="70.0,257.4 310.7,233.3 551.3,242.6 792.0,271.2"/>
+<circle cx="70.0" cy="257.4" r="4.2" fill="#0284c7" stroke="#ffffff" stroke-width="1.2"/>
+<circle cx="310.7" cy="233.3" r="4.2" fill="#0284c7" stroke="#ffffff" stroke-width="1.2"/>
+<circle cx="551.3" cy="242.6" r="4.2" fill="#0284c7" stroke="#ffffff" stroke-width="1.2"/>
+<circle cx="792.0" cy="271.2" r="4.2" fill="#0284c7" stroke="#ffffff" stroke-width="1.2"/>
+<polyline fill="none" stroke="#16a34a" stroke-width="2.0" points="70.0,190.7 310.7,148.2 551.3,169.0 792.0,213.5"/>
+<circle cx="70.0" cy="190.7" r="4.2" fill="#16a34a" stroke="#ffffff" stroke-width="1.2"/>
+<circle cx="310.7" cy="148.2" r="4.2" fill="#16a34a" stroke="#ffffff" stroke-width="1.2"/>
+<circle cx="551.3" cy="169.0" r="4.2" fill="#16a34a" stroke="#ffffff" stroke-width="1.2"/>
+<circle cx="792.0" cy="213.5" r="4.2" fill="#16a34a" stroke="#ffffff" stroke-width="1.2"/>
+<polyline fill="none" stroke="#9333ea" stroke-width="2.0" points="70.0,141.5 310.7,197.4 551.3,210.4 792.0,196.9"/>
+<circle cx="70.0" cy="141.5" r="4.2" fill="#9333ea" stroke="#ffffff" stroke-width="1.2"/>
+<circle cx="310.7" cy="197.4" r="4.2" fill="#9333ea" stroke="#ffffff" stroke-width="1.2"/>
+<circle cx="551.3" cy="210.4" r="4.2" fill="#9333ea" stroke="#ffffff" stroke-width="1.2"/>
+<circle cx="792.0" cy="196.9" r="4.2" fill="#9333ea" stroke="#ffffff" stroke-width="1.2"/>
+<polyline fill="none" stroke="#d97706" stroke-width="1.8" points="70.0,302.5 310.7,141.6 551.3,100.4 792.0,149.6"/>
+<circle cx="70.0" cy="302.5" r="4.2" fill="#d97706" stroke="#ffffff" stroke-width="1.2"/>
+<circle cx="310.7" cy="141.6" r="4.2" fill="#d97706" stroke="#ffffff" stroke-width="1.2"/>
+<circle cx="551.3" cy="100.4" r="4.2" fill="#d97706" stroke="#ffffff" stroke-width="1.2"/>
+<circle cx="792.0" cy="149.6" r="4.2" fill="#d97706" stroke="#ffffff" stroke-width="1.2"/>
+<text x="786.0" y="141.6" font-size="10.5" font-weight="bold" fill="#d97706" text-anchor="end">1.392</text>
+<polyline fill="none" stroke="#475569" stroke-width="2.4" stroke-dasharray="6,4" points="70.0,199.0 310.7,188.9 551.3,188.9 792.0,188.9"/>
+<circle cx="70.0" cy="199.0" r="4.2" fill="#475569" stroke="#ffffff" stroke-width="1.2"/>
+<circle cx="310.7" cy="188.9" r="4.2" fill="#475569" stroke="#ffffff" stroke-width="1.2"/>
+<circle cx="551.3" cy="188.9" r="4.2" fill="#475569" stroke="#ffffff" stroke-width="1.2"/>
+<circle cx="792.0" cy="188.9" r="4.2" fill="#475569" stroke="#ffffff" stroke-width="1.2"/>
+<text x="786.0" y="180.9" font-size="10.5" font-weight="bold" fill="#475569" text-anchor="end">1.354</text>
+<rect x="165" y="302" width="510" height="36" rx="6" fill="#eff6ff" stroke="#bfdbfe"/>
+<text x="177" y="318" font-size="10.2" font-weight="bold" fill="#1e3a8a">Câștig PRE_FLASH (Ex-COVID): Ensemble_Trimmed = 1,2557 (-7,24% vs AR(1) 1,3538; CW p=0,0111)</text>
+<text x="177" y="332" font-size="10.0" fill="#1e40af">Post-COVID (2021–2026): AR(1) eliminat din MCS 90% la M2 (p=0,097) și M3 (p=0,057)</text>
+<rect x="70" y="394" width="14" height="5" fill="#1d4ed8" rx="1"/>
+<text x="90" y="400" font-size="10.5" fill="#1e293b">Ensemble Trimmed (loc #1 MCS PRE_FLASH)</text>
+<rect x="330" y="394" width="14" height="5" fill="#0284c7" rx="1"/>
+<text x="350" y="400" font-size="10.5" fill="#1e293b">Ensemble Cauzal InvMSE</text>
+<rect x="590" y="394" width="14" height="5" fill="#16a34a" rx="1"/>
+<text x="610" y="400" font-size="10.5" fill="#1e293b">Block-DFM (EM + Kalman)</text>
+<rect x="70" y="414" width="14" height="5" fill="#9333ea" rx="1"/>
+<text x="90" y="420" font-size="10.5" fill="#1e293b">ElasticNet (TimeSeriesCV)</text>
+<rect x="330" y="414" width="14" height="5" fill="#d97706" rx="1"/>
+<text x="350" y="420" font-size="10.5" fill="#1e293b">Bridge Utilizări (Bottom-Up)</text>
+<rect x="590" y="414" width="14" height="5" fill="#475569" rx="1"/>
+<text x="610" y="420" font-size="10.5" fill="#1e293b">AR(1) Benchmark</text>
+</svg>

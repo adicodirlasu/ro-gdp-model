@@ -1,0 +1,596 @@
+{
+  "vintage_date": "2026-12-13",
+  "db_path": "/Users/adicodirlasu/Library/CloudStorage/OneDrive-Personal/My Work/Professional/AI/GDP Model/Gemini/data/vintage/macro_vintage.sqlite",
+  "db_stats": {
+    "total_observations": 517164,
+    "distinct_series_geo_pairs": 2053,
+    "distinct_series_ids": 411,
+    "distinct_geos": 11,
+    "ro_monthly_cols": 131,
+    "ro_monthly_rows": 420,
+    "ro_quarterly_cols": 259,
+    "ro_quarterly_rows": 108,
+    "cee_quarterly_cols": 1598,
+    "cee_quarterly_rows": 108
+  },
+  "sha256_verification": {
+    "status": "OK",
+    "checked_staged_files": 36,
+    "matched": 36,
+    "mismatched": [],
+    "not_staged_count": 22
+  },
+  "reconciliation_eurostat_vs_ins_qoq": {
+    "overlap_quarters": 77,
+    "overlap_start": "2007-Q2",
+    "overlap_end": "2026-Q2",
+    "pearson_corr": 0.999806,
+    "mean_abs_diff_pp": 0.0326,
+    "max_abs_diff_pp": 0.2215,
+    "max_abs_diff_quarter": "2025-Q3",
+    "last_8_quarters": {
+      "2024-Q3": {
+        "GDP_B1GQ_CLV_PCH_PRE_SCA": 0.1,
+        "INS_RO_GDP_QOQ_PCT_SA": 0.176
+      },
+      "2024-Q4": {
+        "GDP_B1GQ_CLV_PCH_PRE_SCA": 1.0,
+        "INS_RO_GDP_QOQ_PCT_SA": 0.957
+      },
+      "2025-Q1": {
+        "GDP_B1GQ_CLV_PCH_PRE_SCA": 0.1,
+        "INS_RO_GDP_QOQ_PCT_SA": 0.09
+      },
+      "2025-Q2": {
+        "GDP_B1GQ_CLV_PCH_PRE_SCA": 0.6,
+        "INS_RO_GDP_QOQ_PCT_SA": 0.508
+      },
+      "2025-Q3": {
+        "GDP_B1GQ_CLV_PCH_PRE_SCA": -0.3,
+        "INS_RO_GDP_QOQ_PCT_SA": -0.079
+      },
+      "2025-Q4": {
+        "GDP_B1GQ_CLV_PCH_PRE_SCA": -1.5,
+        "INS_RO_GDP_QOQ_PCT_SA": -1.673
+      },
+      "2026-Q1": {
+        "GDP_B1GQ_CLV_PCH_PRE_SCA": -0.2,
+        "INS_RO_GDP_QOQ_PCT_SA": -0.141
+      },
+      "2026-Q2": {
+        "GDP_B1GQ_CLV_PCH_PRE_SCA": 0.2,
+        "INS_RO_GDP_QOQ_PCT_SA": 0.021
+      }
+    }
+  },
+  "specific_checks": {
+    "meteo_non_null_counts": {
+      "temp_c": 239,
+      "precip_mm": 0,
+      "hdd18": 239,
+      "cdd18": 239
+    },
+    "meteo_last_valid_month": "2026-11",
+    "consum_electric_non_null_months": 109,
+    "consum_electric_first_valid": "2015-02",
+    "consum_electric_last_valid": "2026-11",
+    "masa_salariala_non_null_proxy": 237,
+    "masa_salariala_2025_2026_tail": [
+      {
+        "luna": "2026-04",
+        "salariati_persoane": 5116600.0,
+        "salariu_net_lei": 5843.0,
+        "sursa_salariu": "INS FOM106G"
+      },
+      {
+        "luna": "2026-05",
+        "salariati_persoane": 5113300.0,
+        "salariu_net_lei": 5684.0,
+        "sursa_salariu": "INS FOM106G"
+      },
+      {
+        "luna": "2026-06",
+        "salariati_persoane": 5107000.0,
+        "salariu_net_lei": 5734.0,
+        "sursa_salariu": "INS FOM106G"
+      },
+      {
+        "luna": "2026-07",
+        "salariati_persoane": 5102700.0,
+        "salariu_net_lei": 5820.0,
+        "sursa_salariu": "INS FOM106G"
+      },
+      {
+        "luna": "2026-08",
+        "salariati_persoane": 5092300.0,
+        "salariu_net_lei": 5688.0,
+        "sursa_salariu": "INS FOM106G"
+      },
+      {
+        "luna": "2026-09",
+        "salariati_persoane": 5091800.0,
+        "salariu_net_lei": 5717.0,
+        "sursa_salariu": "INS FOM106G"
+      }
+    ],
+    "sts_cobp_m_ro_status": [
+      {
+        "dataset": "sts_cobp_m",
+        "geo": "RO",
+        "status": "ok",
+        "rows": 3813,
+        "first": "2000-01",
+        "last": "2026-09",
+        "source": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/sts_cobp_m?lang=en&geo=RO&sinceTimePeriod=2000&indic_bt=BPRM_DW&indic_bt=BPRM_SQM&cpa2_1=CPA_F41001_41002&cpa2_1=CPA_F41001&cpa2_1=CPA_F41002&unit=I21&unit=PCH_PRE&unit=PCH_SM&s_adj=NSA&s_adj=SCA",
+        "note": NaN
+      }
+    ],
+    "ro_2026_q3_eurostat": [
+      {
+        "unit": "CLV20_MNAC",
+        "s_adj": "NSA",
+        "value": 335278.8,
+        "flag": "p"
+      },
+      {
+        "unit": "CLV20_MNAC",
+        "s_adj": "NSA",
+        "value": 254354.8,
+        "flag": "p"
+      },
+      {
+        "unit": "CLV20_MNAC",
+        "s_adj": "NSA",
+        "value": 202192.8,
+        "flag": "p"
+      },
+      {
+        "unit": "CLV20_MNAC",
+        "s_adj": "NSA",
+        "value": 52335.2,
+        "flag": "p"
+      },
+      {
+        "unit": "CLV20_MNAC",
+        "s_adj": "NSA",
+        "value": 120812.0,
+        "flag": "p"
+      },
+      {
+        "unit": "CLV20_MNAC",
+        "s_adj": "NSA",
+        "value": 109660.9,
+        "flag": "p"
+      },
+      {
+        "unit": "CLV20_MNAC",
+        "s_adj": "NSA",
+        "value": 121888.9,
+        "flag": "p"
+      },
+      {
+        "unit": "CLV20_MNAC",
+        "s_adj": "NSA",
+        "value": 154855.7,
+        "flag": "p"
+      },
+      {
+        "unit": "CLV20_MNAC",
+        "s_adj": "SCA",
+        "value": 309077.4,
+        "flag": "p"
+      },
+      {
+        "unit": "CLV20_MNAC",
+        "s_adj": "SCA",
+        "value": 252850.9,
+        "flag": "p"
+      },
+      {
+        "unit": "CLV20_MNAC",
+        "s_adj": "SCA",
+        "value": 201060.2,
+        "flag": "p"
+      },
+      {
+        "unit": "CLV20_MNAC",
+        "s_adj": "SCA",
+        "value": 52920.4,
+        "flag": "p"
+      },
+      {
+        "unit": "CLV20_MNAC",
+        "s_adj": "SCA",
+        "value": 86530.8,
+        "flag": "p"
+      },
+      {
+        "unit": "CLV20_MNAC",
+        "s_adj": "SCA",
+        "value": 82899.0,
+        "flag": "p"
+      },
+      {
+        "unit": "CLV20_MNAC",
+        "s_adj": "SCA",
+        "value": 120859.7,
+        "flag": "p"
+      },
+      {
+        "unit": "CLV20_MNAC",
+        "s_adj": "SCA",
+        "value": 152360.1,
+        "flag": "p"
+      },
+      {
+        "unit": "CLV_PCH_PRE",
+        "s_adj": "SCA",
+        "value": 2.0,
+        "flag": "p"
+      },
+      {
+        "unit": "CLV_PCH_PRE",
+        "s_adj": "SCA",
+        "value": 1.5,
+        "flag": "p"
+      },
+      {
+        "unit": "CLV_PCH_PRE",
+        "s_adj": "SCA",
+        "value": 2.1,
+        "flag": "p"
+      },
+      {
+        "unit": "CLV_PCH_PRE",
+        "s_adj": "SCA",
+        "value": 0.1,
+        "flag": "p"
+      },
+      {
+        "unit": "CLV_PCH_PRE",
+        "s_adj": "SCA",
+        "value": -0.2,
+        "flag": "p"
+      },
+      {
+        "unit": "CLV_PCH_PRE",
+        "s_adj": "SCA",
+        "value": 0.8,
+        "flag": "p"
+      },
+      {
+        "unit": "CLV_PCH_PRE",
+        "s_adj": "SCA",
+        "value": -1.5,
+        "flag": "p"
+      },
+      {
+        "unit": "CLV_PCH_PRE",
+        "s_adj": "SCA",
+        "value": 0.9,
+        "flag": "p"
+      },
+      {
+        "unit": "CLV_PCH_SM",
+        "s_adj": "NSA",
+        "value": 0.6,
+        "flag": "p"
+      },
+      {
+        "unit": "CLV_PCH_SM",
+        "s_adj": "NSA",
+        "value": -1.0,
+        "flag": "p"
+      },
+      {
+        "unit": "CLV_PCH_SM",
+        "s_adj": "NSA",
+        "value": -0.4,
+        "flag": "p"
+      },
+      {
+        "unit": "CLV_PCH_SM",
+        "s_adj": "NSA",
+        "value": -2.8,
+        "flag": "p"
+      },
+      {
+        "unit": "CLV_PCH_SM",
+        "s_adj": "NSA",
+        "value": 18.5,
+        "flag": "p"
+      },
+      {
+        "unit": "CLV_PCH_SM",
+        "s_adj": "NSA",
+        "value": 6.8,
+        "flag": "p"
+      },
+      {
+        "unit": "CLV_PCH_SM",
+        "s_adj": "NSA",
+        "value": -0.6,
+        "flag": "p"
+      },
+      {
+        "unit": "CLV_PCH_SM",
+        "s_adj": "NSA",
+        "value": 2.0,
+        "flag": "p"
+      },
+      {
+        "unit": "CLV_PCH_SM",
+        "s_adj": "SCA",
+        "value": 0.4,
+        "flag": "p"
+      },
+      {
+        "unit": "CLV_PCH_SM",
+        "s_adj": "SCA",
+        "value": -1.3,
+        "flag": "p"
+      },
+      {
+        "unit": "CLV_PCH_SM",
+        "s_adj": "SCA",
+        "value": -0.8,
+        "flag": "p"
+      },
+      {
+        "unit": "CLV_PCH_SM",
+        "s_adj": "SCA",
+        "value": -2.9,
+        "flag": "p"
+      },
+      {
+        "unit": "CLV_PCH_SM",
+        "s_adj": "SCA",
+        "value": 18.2,
+        "flag": "p"
+      },
+      {
+        "unit": "CLV_PCH_SM",
+        "s_adj": "SCA",
+        "value": 6.9,
+        "flag": "p"
+      },
+      {
+        "unit": "CLV_PCH_SM",
+        "s_adj": "SCA",
+        "value": -0.4,
+        "flag": "p"
+      },
+      {
+        "unit": "CLV_PCH_SM",
+        "s_adj": "SCA",
+        "value": 1.8,
+        "flag": "p"
+      },
+      {
+        "unit": "CLV_PCH_PRE",
+        "s_adj": "SCA",
+        "value": 3.5,
+        "flag": "p"
+      },
+      {
+        "unit": "CLV_PCH_PRE",
+        "s_adj": "SCA",
+        "value": 3.0,
+        "flag": "p"
+      },
+      {
+        "unit": "CLV_PCH_PRE",
+        "s_adj": "SCA",
+        "value": -1.0,
+        "flag": "p"
+      },
+      {
+        "unit": "CLV_PCH_PRE",
+        "s_adj": "SCA",
+        "value": 5.6,
+        "flag": "p"
+      },
+      {
+        "unit": "CLV_PCH_PRE",
+        "s_adj": "SCA",
+        "value": 3.3,
+        "flag": "p"
+      },
+      {
+        "unit": "CLV_PCH_PRE",
+        "s_adj": "SCA",
+        "value": 2.6,
+        "flag": "p"
+      },
+      {
+        "unit": "CLV_PCH_PRE",
+        "s_adj": "SCA",
+        "value": -4.0,
+        "flag": "p"
+      },
+      {
+        "unit": "CLV_PCH_PRE",
+        "s_adj": "SCA",
+        "value": 1.8,
+        "flag": "p"
+      },
+      {
+        "unit": "CLV_PCH_PRE",
+        "s_adj": "SCA",
+        "value": -0.4,
+        "flag": "p"
+      },
+      {
+        "unit": "CLV_PCH_PRE",
+        "s_adj": "SCA",
+        "value": -3.6,
+        "flag": "p"
+      },
+      {
+        "unit": "CLV_PCH_PRE",
+        "s_adj": "SCA",
+        "value": -4.4,
+        "flag": "p"
+      },
+      {
+        "unit": "CLV_PCH_PRE",
+        "s_adj": "SCA",
+        "value": 2.2,
+        "flag": "p"
+      },
+      {
+        "unit": "CLV_PCH_SM",
+        "s_adj": "NSA",
+        "value": 12.6,
+        "flag": "p"
+      },
+      {
+        "unit": "CLV_PCH_SM",
+        "s_adj": "NSA",
+        "value": -3.5,
+        "flag": "p"
+      },
+      {
+        "unit": "CLV_PCH_SM",
+        "s_adj": "NSA",
+        "value": -4.1,
+        "flag": "p"
+      },
+      {
+        "unit": "CLV_PCH_SM",
+        "s_adj": "NSA",
+        "value": 17.2,
+        "flag": "p"
+      },
+      {
+        "unit": "CLV_PCH_SM",
+        "s_adj": "NSA",
+        "value": -2.2,
+        "flag": "p"
+      },
+      {
+        "unit": "CLV_PCH_SM",
+        "s_adj": "NSA",
+        "value": -2.6,
+        "flag": "p"
+      },
+      {
+        "unit": "CLV_PCH_SM",
+        "s_adj": "NSA",
+        "value": -0.9,
+        "flag": "p"
+      },
+      {
+        "unit": "CLV_PCH_SM",
+        "s_adj": "NSA",
+        "value": -7.5,
+        "flag": "p"
+      },
+      {
+        "unit": "CLV_PCH_SM",
+        "s_adj": "NSA",
+        "value": 0.5,
+        "flag": "p"
+      },
+      {
+        "unit": "CLV_PCH_SM",
+        "s_adj": "NSA",
+        "value": -3.9,
+        "flag": "p"
+      },
+      {
+        "unit": "CLV_PCH_SM",
+        "s_adj": "NSA",
+        "value": 5.1,
+        "flag": "p"
+      },
+      {
+        "unit": "CLV_PCH_SM",
+        "s_adj": "NSA",
+        "value": 0.2,
+        "flag": "p"
+      },
+      {
+        "unit": "CLV_PCH_SM",
+        "s_adj": "SCA",
+        "value": 12.7,
+        "flag": "p"
+      },
+      {
+        "unit": "CLV_PCH_SM",
+        "s_adj": "SCA",
+        "value": -3.6,
+        "flag": "p"
+      },
+      {
+        "unit": "CLV_PCH_SM",
+        "s_adj": "SCA",
+        "value": -3.5,
+        "flag": "p"
+      },
+      {
+        "unit": "CLV_PCH_SM",
+        "s_adj": "SCA",
+        "value": 16.1,
+        "flag": "p"
+      },
+      {
+        "unit": "CLV_PCH_SM",
+        "s_adj": "SCA",
+        "value": -2.4,
+        "flag": "p"
+      },
+      {
+        "unit": "CLV_PCH_SM",
+        "s_adj": "SCA",
+        "value": -2.9,
+        "flag": "p"
+      },
+      {
+        "unit": "CLV_PCH_SM",
+        "s_adj": "SCA",
+        "value": -0.5,
+        "flag": "p"
+      },
+      {
+        "unit": "CLV_PCH_SM",
+        "s_adj": "SCA",
+        "value": -7.6,
+        "flag": "p"
+      },
+      {
+        "unit": "CLV_PCH_SM",
+        "s_adj": "SCA",
+        "value": -0.4,
+        "flag": "p"
+      },
+      {
+        "unit": "CLV_PCH_SM",
+        "s_adj": "SCA",
+        "value": -3.3,
+        "flag": "p"
+      },
+      {
+        "unit": "CLV_PCH_SM",
+        "s_adj": "SCA",
+        "value": 7.0,
+        "flag": "p"
+      },
+      {
+        "unit": "CLV_PCH_SM",
+        "s_adj": "SCA",
+        "value": 0.2,
+        "flag": "p"
+      }
+    ],
+    "ea20_de_2026_q3_qoq_sca": {
+      "RO": 2.0,
+      "EA20": 0.4,
+      "DE": 0.1,
+      "PL": 0.8,
+      "CZ": 0.6,
+      "HU": 0.4,
+      "BG": 0.6
+    }
+  }
+}

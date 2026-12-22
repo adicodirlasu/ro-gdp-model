@@ -1,0 +1,913 @@
+{
+  "phase": "Phase 6 - Operational Production Pipeline",
+  "model_version": "6.0.0",
+  "run_id": 2,
+  "generated_at": "2026-12-13T16:44:48",
+  "runtime_seconds": 2.35,
+  "context": {
+    "last_actual_gdp_q": "2026-Q3",
+    "last_actual_gdp_val": 2.0,
+    "forecast_quarter": "2026-Q4",
+    "forecast_months": [
+      "2026-10",
+      "2026-11",
+      "2026-12"
+    ],
+    "observed_months_in_t0": [
+      "2026-10",
+      "2026-11"
+    ],
+    "latest_monthly_period": "2026-11",
+    "inferred_stage": "M2",
+    "block_coverage_t0": {
+      "Soft_Confidence": {
+        "observed_cells": 14,
+        "total_cells": 21,
+        "coverage_pct": 66.7
+      },
+      "Hard_Activity": {
+        "observed_cells": 5,
+        "total_cells": 21,
+        "coverage_pct": 23.8
+      },
+      "Monetary_Financial": {
+        "observed_cells": 3,
+        "total_cells": 18,
+        "coverage_pct": 16.7
+      },
+      "Fiscal_Prices": {
+        "observed_cells": 0,
+        "total_cells": 15,
+        "coverage_pct": 0.0
+      },
+      "External": {
+        "observed_cells": 5,
+        "total_cells": 18,
+        "coverage_pct": 27.8
+      }
+    }
+  },
+  "ensemble_weights_causal": {
+    "Block_DFM": 0.2513,
+    "U_MIDAS": 0.2374,
+    "Bridge_Exp": 0.14,
+    "ElasticNet": 0.2257,
+    "BVAR_GLP": 0.1456
+  },
+  "t0_model_predictions": {
+    "AR1_Benchmark": 0.818,
+    "SAR14_Benchmark": 0.8582,
+    "Block_DFM": -0.4777,
+    "U_MIDAS": 0.6784,
+    "Bridge_Exp": 1.0278,
+    "Bridge_GVA": -1.7822,
+    "ElasticNet": 0.5215,
+    "BVAR_GLP": 0.5776,
+    "Panel_CEE_ML": 0.4665,
+    "Ensemble_Causal_InvMSE": 0.3867,
+    "Ensemble_Trimmed": 0.5925,
+    "Ensemble_Pure": 0.4896,
+    "Ensemble_Final": 0.4896
+  },
+  "forecast_table": [
+    {
+      "quarter": "2026-Q4",
+      "Ensemble_Pure": 0.4896,
+      "Ensemble_Final": 0.4896,
+      "Overlay_Delta_pp": 0.0,
+      "AR1_Benchmark": 0.818,
+      "SAR14_Benchmark": 0.8582,
+      "Block_DFM": -0.4777,
+      "U_MIDAS": 0.6784,
+      "Bridge_Exp": 1.0278,
+      "Bridge_GVA": -1.7822,
+      "ElasticNet": 0.5215,
+      "Panel_CEE_ML": 0.4665,
+      "BVAR_GLP": 0.5776,
+      "BVAR_P10": -2.1969,
+      "BVAR_P50": 0.5693,
+      "BVAR_P90": 3.3089,
+      "Adverse_EA20": 0.2861,
+      "Favorable_EA20": 0.6203
+    },
+    {
+      "quarter": "2027-Q1",
+      "Ensemble_Pure": 0.8543,
+      "Ensemble_Final": 0.8543,
+      "Overlay_Delta_pp": 0.0,
+      "AR1_Benchmark": 0.9114,
+      "SAR14_Benchmark": 0.9078,
+      "Block_DFM": 1.3481,
+      "U_MIDAS": null,
+      "Bridge_Exp": null,
+      "Bridge_GVA": null,
+      "ElasticNet": null,
+      "Panel_CEE_ML": null,
+      "BVAR_GLP": 0.3605,
+      "BVAR_P10": -2.2738,
+      "BVAR_P50": 0.3533,
+      "BVAR_P90": 3.1642,
+      "Adverse_EA20": -0.0195,
+      "Favorable_EA20": 0.8275
+    },
+    {
+      "quarter": "2027-Q2",
+      "Ensemble_Pure": 0.5083,
+      "Ensemble_Final": 0.5083,
+      "Overlay_Delta_pp": 0.0,
+      "AR1_Benchmark": 0.904,
+      "SAR14_Benchmark": 0.9079,
+      "Block_DFM": null,
+      "U_MIDAS": null,
+      "Bridge_Exp": null,
+      "Bridge_GVA": null,
+      "ElasticNet": null,
+      "Panel_CEE_ML": null,
+      "BVAR_GLP": 0.4385,
+      "BVAR_P10": -2.2792,
+      "BVAR_P50": 0.3404,
+      "BVAR_P90": 3.0758,
+      "Adverse_EA20": -0.0205,
+      "Favorable_EA20": 1.0229
+    },
+    {
+      "quarter": "2027-Q3",
+      "Ensemble_Pure": 0.5031,
+      "Ensemble_Final": 0.5031,
+      "Overlay_Delta_pp": 0.0,
+      "AR1_Benchmark": 0.9046,
+      "SAR14_Benchmark": 0.9169,
+      "Block_DFM": null,
+      "U_MIDAS": null,
+      "Bridge_Exp": null,
+      "Bridge_GVA": null,
+      "ElasticNet": null,
+      "Panel_CEE_ML": null,
+      "BVAR_GLP": 0.4322,
+      "BVAR_P10": -2.5519,
+      "BVAR_P50": 0.4513,
+      "BVAR_P90": 3.2385,
+      "Adverse_EA20": 0.0754,
+      "Favorable_EA20": 0.9546
+    },
+    {
+      "quarter": "2027-Q4",
+      "Ensemble_Pure": 0.6221,
+      "Ensemble_Final": 0.6221,
+      "Overlay_Delta_pp": 0.0,
+      "AR1_Benchmark": 0.9046,
+      "SAR14_Benchmark": 0.9109,
+      "Block_DFM": null,
+      "U_MIDAS": null,
+      "Bridge_Exp": null,
+      "Bridge_GVA": null,
+      "ElasticNet": null,
+      "Panel_CEE_ML": null,
+      "BVAR_GLP": 0.5722,
+      "BVAR_P10": -2.1804,
+      "BVAR_P50": 0.53,
+      "BVAR_P90": 3.4583,
+      "Adverse_EA20": 0.1367,
+      "Favorable_EA20": 0.8731
+    },
+    {
+      "quarter": "2028-Q1",
+      "Ensemble_Pure": 0.5926,
+      "Ensemble_Final": 0.5926,
+      "Overlay_Delta_pp": 0.0,
+      "AR1_Benchmark": 0.9046,
+      "SAR14_Benchmark": 0.9113,
+      "Block_DFM": null,
+      "U_MIDAS": null,
+      "Bridge_Exp": null,
+      "Bridge_GVA": null,
+      "ElasticNet": null,
+      "Panel_CEE_ML": null,
+      "BVAR_GLP": 0.5375,
+      "BVAR_P10": -2.1636,
+      "BVAR_P50": 0.4661,
+      "BVAR_P90": 3.3177,
+      "Adverse_EA20": 0.4763,
+      "Favorable_EA20": 0.7927
+    },
+    {
+      "quarter": "2028-Q2",
+      "Ensemble_Pure": 0.6927,
+      "Ensemble_Final": 0.6927,
+      "Overlay_Delta_pp": 0.0,
+      "AR1_Benchmark": 0.9046,
+      "SAR14_Benchmark": 0.9113,
+      "Block_DFM": null,
+      "U_MIDAS": null,
+      "Bridge_Exp": null,
+      "Bridge_GVA": null,
+      "ElasticNet": null,
+      "Panel_CEE_ML": null,
+      "BVAR_GLP": 0.6553,
+      "BVAR_P10": -2.0588,
+      "BVAR_P50": 0.7407,
+      "BVAR_P90": 3.1746,
+      "Adverse_EA20": 0.7947,
+      "Favorable_EA20": 0.5231
+    },
+    {
+      "quarter": "2028-Q3",
+      "Ensemble_Pure": 0.841,
+      "Ensemble_Final": 0.841,
+      "Overlay_Delta_pp": 0.0,
+      "AR1_Benchmark": 0.9046,
+      "SAR14_Benchmark": 0.9114,
+      "Block_DFM": null,
+      "U_MIDAS": null,
+      "Bridge_Exp": null,
+      "Bridge_GVA": null,
+      "ElasticNet": null,
+      "Panel_CEE_ML": null,
+      "BVAR_GLP": 0.8298,
+      "BVAR_P10": -1.9766,
+      "BVAR_P50": 0.8692,
+      "BVAR_P90": 3.5521,
+      "Adverse_EA20": 0.888,
+      "Favorable_EA20": 0.52
+    },
+    {
+      "quarter": "2028-Q4",
+      "Ensemble_Pure": 0.8155,
+      "Ensemble_Final": 0.8155,
+      "Overlay_Delta_pp": 0.0,
+      "AR1_Benchmark": 0.9046,
+      "SAR14_Benchmark": 0.9113,
+      "Block_DFM": null,
+      "U_MIDAS": null,
+      "Bridge_Exp": null,
+      "Bridge_GVA": null,
+      "ElasticNet": null,
+      "Panel_CEE_ML": null,
+      "BVAR_GLP": 0.7998,
+      "BVAR_P10": -2.0839,
+      "BVAR_P50": 0.8263,
+      "BVAR_P90": 3.7125,
+      "Adverse_EA20": 0.7634,
+      "Favorable_EA20": 0.4616
+    }
+  ],
+  "bvar_fan_bands": {
+    "2026-Q4": {
+      "p10": -2.1969,
+      "p50": 0.5693,
+      "p90": 3.3089
+    },
+    "2027-Q1": {
+      "p10": -2.2738,
+      "p50": 0.3533,
+      "p90": 3.1642
+    },
+    "2027-Q2": {
+      "p10": -2.2792,
+      "p50": 0.3404,
+      "p90": 3.0758
+    },
+    "2027-Q3": {
+      "p10": -2.5519,
+      "p50": 0.4513,
+      "p90": 3.2385
+    },
+    "2027-Q4": {
+      "p10": -2.1804,
+      "p50": 0.53,
+      "p90": 3.4583
+    },
+    "2028-Q1": {
+      "p10": -2.1636,
+      "p50": 0.4661,
+      "p90": 3.3177
+    },
+    "2028-Q2": {
+      "p10": -2.0588,
+      "p50": 0.7407,
+      "p90": 3.1746
+    },
+    "2028-Q3": {
+      "p10": -1.9766,
+      "p50": 0.8692,
+      "p90": 3.5521
+    },
+    "2028-Q4": {
+      "p10": -2.0839,
+      "p50": 0.8263,
+      "p90": 3.7125
+    }
+  },
+  "bvar_scenarios": {
+    "adverse_ea20": {
+      "2026-Q4": 0.2861,
+      "2027-Q1": -0.0195,
+      "2027-Q2": -0.0205,
+      "2027-Q3": 0.0754,
+      "2027-Q4": 0.1367,
+      "2028-Q1": 0.4763,
+      "2028-Q2": 0.7947,
+      "2028-Q3": 0.888,
+      "2028-Q4": 0.7634
+    },
+    "favorable_ea20": {
+      "2026-Q4": 0.6203,
+      "2027-Q1": 0.8275,
+      "2027-Q2": 1.0229,
+      "2027-Q3": 0.9546,
+      "2027-Q4": 0.8731,
+      "2028-Q1": 0.7927,
+      "2028-Q2": 0.5231,
+      "2028-Q3": 0.52,
+      "2028-Q4": 0.4616
+    }
+  },
+  "historical_tail_qoq": {
+    "2023-Q4": 0.8,
+    "2024-Q1": -0.1,
+    "2024-Q2": -0.2,
+    "2024-Q3": 0.1,
+    "2024-Q4": 1.0,
+    "2025-Q1": 0.1,
+    "2025-Q2": 0.6,
+    "2025-Q3": -0.3,
+    "2025-Q4": -1.5,
+    "2026-Q1": -0.2,
+    "2026-Q2": 0.2,
+    "2026-Q3": 2.0
+  },
+  "news_decomposition": [
+    {
+      "news_block": "RO_Soft_ECFIN",
+      "indicators_updated_count": 14,
+      "sample_indicators": "RO_ESI_LVL_Z@2026-10, RO_ESI_LVL_Z@2026-11, RO_CONF_IND_LVL_Z@2026-10, RO_CONF_IND_LVL_Z@2026-11",
+      "nowcast_before": -0.4333,
+      "nowcast_after": -0.4822,
+      "impact_pp": -0.0489
+    },
+    {
+      "news_block": "RO_BCR_PMI",
+      "indicators_updated_count": 2,
+      "sample_indicators": "RO_BCR_PMI_LVL_Z@2026-10, RO_BCR_PMI_LVL_Z@2026-11",
+      "nowcast_before": -0.4822,
+      "nowcast_after": -0.4783,
+      "impact_pp": 0.0039
+    },
+    {
+      "news_block": "External_Soft",
+      "indicators_updated_count": 6,
+      "sample_indicators": "DE_IFO_CLIMATE_LVL_Z@2026-10, DE_IFO_CLIMATE_LVL_Z@2026-11, EA_ESI_LVL_Z@2026-10, EA_ESI_LVL_Z@2026-11",
+      "nowcast_before": -0.4783,
+      "nowcast_after": -0.4757,
+      "impact_pp": 0.0026
+    },
+    {
+      "news_block": "RO_Hard_Auto_Elec",
+      "indicators_updated_count": 4,
+      "sample_indicators": "RO_ELEC_LOAD_ADJ@2026-10, RO_ELEC_LOAD_ADJ@2026-11, RO_CAR_REG_NEW@2026-10, RO_CAR_REG_NEW@2026-11",
+      "nowcast_before": -0.4757,
+      "nowcast_after": -0.5046,
+      "impact_pp": -0.0289
+    },
+    {
+      "news_block": "Other_External",
+      "indicators_updated_count": 2,
+      "sample_indicators": "RO_UNEMP_SA@2026-10, DE_IPI@2026-10",
+      "nowcast_before": -0.5046,
+      "nowcast_after": -0.4777,
+      "impact_pp": 0.0269
+    }
+  ],
+  "news_summary": {
+    "baseline_at_prev_quarter": -0.4333,
+    "baseline_at_2026_09": -0.4333,
+    "final_nowcast": -0.4777,
+    "final_at_2026_11": -0.4777,
+    "total_news_revision_pp": -0.0444,
+    "steps": [
+      {
+        "news_block": "RO_Soft_ECFIN",
+        "indicators_updated_count": 14,
+        "sample_indicators": "RO_ESI_LVL_Z@2026-10, RO_ESI_LVL_Z@2026-11, RO_CONF_IND_LVL_Z@2026-10, RO_CONF_IND_LVL_Z@2026-11",
+        "nowcast_before": -0.4333,
+        "nowcast_after": -0.4822,
+        "impact_pp": -0.0489
+      },
+      {
+        "news_block": "RO_BCR_PMI",
+        "indicators_updated_count": 2,
+        "sample_indicators": "RO_BCR_PMI_LVL_Z@2026-10, RO_BCR_PMI_LVL_Z@2026-11",
+        "nowcast_before": -0.4822,
+        "nowcast_after": -0.4783,
+        "impact_pp": 0.0039
+      },
+      {
+        "news_block": "External_Soft",
+        "indicators_updated_count": 6,
+        "sample_indicators": "DE_IFO_CLIMATE_LVL_Z@2026-10, DE_IFO_CLIMATE_LVL_Z@2026-11, EA_ESI_LVL_Z@2026-10, EA_ESI_LVL_Z@2026-11",
+        "nowcast_before": -0.4783,
+        "nowcast_after": -0.4757,
+        "impact_pp": 0.0026
+      },
+      {
+        "news_block": "RO_Hard_Auto_Elec",
+        "indicators_updated_count": 4,
+        "sample_indicators": "RO_ELEC_LOAD_ADJ@2026-10, RO_ELEC_LOAD_ADJ@2026-11, RO_CAR_REG_NEW@2026-10, RO_CAR_REG_NEW@2026-11",
+        "nowcast_before": -0.4757,
+        "nowcast_after": -0.5046,
+        "impact_pp": -0.0289
+      },
+      {
+        "news_block": "Other_External",
+        "indicators_updated_count": 2,
+        "sample_indicators": "RO_UNEMP_SA@2026-10, DE_IPI@2026-10",
+        "nowcast_before": -0.5046,
+        "nowcast_after": -0.4777,
+        "impact_pp": 0.0269
+      }
+    ]
+  },
+  "mint_reconciliation": {
+    "ensemble_direct_gdp_q4": 0.4896,
+    "raw_expenditure_sum_q4": 1.0277,
+    "discrepancy_pp": -0.5381,
+    "reconciled_components_growth": {
+      "RO_HH_CONS_QOQ": 0.9777,
+      "RO_GOV_CONS_QOQ": 0.3796,
+      "RO_GFCF_QOQ": 2.875,
+      "RO_EXP_QOQ": -0.061,
+      "RO_IMP_QOQ": 2.1531
+    },
+    "reconciled_pp_contributions": {
+      "RO_HH_CONS_QOQ": 0.588,
+      "RO_GOV_CONS_QOQ": 0.0663,
+      "RO_GFCF_QOQ": 0.7236,
+      "RO_EXP_QOQ": -0.0215,
+      "RO_IMP_QOQ": -0.8669
+    }
+  },
+  "growth_at_risk": {
+    "model": "Growth_at_Risk_QuantileReg",
+    "train_quarters": 75,
+    "forecast_quarter": "2026-Q4",
+    "quantiles": {
+      "p05": -3.4011,
+      "p10": -2.9341,
+      "p25": -0.4993,
+      "p50": 0.6632,
+      "p75": 2.0,
+      "p90": 3.0675
+    },
+    "prob_contraction_lt_0": 0.3574
+  },
+  "annual_gdp": {
+    "ensemble_pure": {
+      "annual_growth_pct": {
+        "2025": 0.77,
+        "2026": -0.07,
+        "2027": 3.08,
+        "2028": 2.61
+      },
+      "carry_over_into_2027_pp": 1.41,
+      "carry_over_into_2028_pp": 0.84
+    },
+    "ensemble_final": {
+      "annual_growth_pct": {
+        "2025": 0.77,
+        "2026": -0.07,
+        "2027": 3.08,
+        "2028": 2.61
+      },
+      "carry_over_into_2027_pp": 1.41,
+      "carry_over_into_2028_pp": 0.84
+    },
+    "bvar_glp": {
+      "annual_growth_pct": {
+        "2025": 0.77,
+        "2026": -0.05,
+        "2027": 2.54,
+        "2028": 2.42
+      },
+      "carry_over_into_2027_pp": 1.48,
+      "carry_over_into_2028_pp": 0.75
+    },
+    "ar1_benchmark": {
+      "annual_growth_pct": {
+        "2025": 0.77,
+        "2026": 0.02,
+        "2027": 3.98,
+        "2028": 3.67
+      },
+      "carry_over_into_2027_pp": 1.66,
+      "carry_over_into_2028_pp": 1.35
+    },
+    "adverse_ea20": {
+      "annual_growth_pct": {
+        "2025": 0.77,
+        "2026": -0.12,
+        "2027": 1.29,
+        "2028": 1.86
+      },
+      "carry_over_into_2027_pp": 1.26,
+      "carry_over_into_2028_pp": 0.14
+    },
+    "favorable_ea20": {
+      "annual_growth_pct": {
+        "2025": 0.77,
+        "2026": -0.03,
+        "2027": 3.85,
+        "2028": 2.98
+      },
+      "carry_over_into_2027_pp": 1.51,
+      "carry_over_into_2028_pp": 1.39
+    }
+  },
+  "overlay_summary": {
+    "pure_t0": 0.4896,
+    "final_t0": 0.4896,
+    "applied_overlays": [],
+    "all_overlays": [
+      {
+        "overlay_id": "OVL-2027Q1-FISCAL",
+        "target_quarter": "2027-Q1",
+        "delta_pp": -0.15,
+        "category": "fiscal",
+        "author": "Macro Forecasting Committee",
+        "created_at": "2026-12-07",
+        "rationale": "Pachet potential de consolidare fiscala (ajustare cheltuieli curente / taxe indirecte) la inceput de 2027 neinclus inca in seriile lunare istorice.",
+        "status": "draft"
+      },
+      {
+        "overlay_id": "OVL-2027Q3-AGRI",
+        "target_quarter": "2027-Q3",
+        "delta_pp": -0.25,
+        "category": "agriculture",
+        "author": "Macro Forecasting Committee",
+        "created_at": "2026-12-07",
+        "rationale": "Buffer ilustrativ pentru sensibilitate agro-climatica in T3 (se activeaza doar pe baza rapoartelor agronomice MADR/JRC MARS din vara 2027).",
+        "status": "draft"
+      }
+    ],
+    "warnings": []
+  },
+  "overlay_value_added_audit": {
+    "n_evaluated": 0,
+    "n_with_nonzero_overlay": 0,
+    "rmse_pure": null,
+    "rmse_final": null,
+    "value_added_pp": null
+  },
+  "monitoring": {
+    "vintage": {
+      "db_exists": true,
+      "latest_vintage_date": "2026-12-13",
+      "total_observations": 517164,
+      "total_series": 411,
+      "latest_ingestion_run": {
+        "run_id": 3,
+        "run_timestamp": "2026-12-13T14:44:34.906043+00:00",
+        "vintage_date": "2026-12-13",
+        "files_processed": 15,
+        "rows_inserted": 258876,
+        "revisions_detected": 29319,
+        "qa_status": "PASSED_WITH_NOTES"
+      },
+      "revision_alerts": [],
+      "revision_alert_count": 0,
+      "release_calendar": {
+        "total_releases": 18,
+        "p0_count": 3,
+        "available_count": 9,
+        "sample_releases": [
+          {
+            "code": "RO_PMI_MFG",
+            "name": "BCR Romania Manufacturing PMI",
+            "source": "S&P Global / BCR",
+            "lag_days": 1,
+            "priority": "P0"
+          },
+          {
+            "code": "RO_CPI_INS",
+            "name": "Indicele Preturilor de Consum (IPC)",
+            "source": "INSSE",
+            "lag_days": 12,
+            "priority": "Available"
+          },
+          {
+            "code": "RO_BOP_M",
+            "name": "Balanta de Plati lunara",
+            "source": "BNR",
+            "lag_days": 43,
+            "priority": "Available"
+          },
+          {
+            "code": "RO_BUDGET_EXEC",
+            "name": "Executia Bugetului General Consolidat",
+            "source": "Ministerul Finantelor",
+            "lag_days": 26,
+            "priority": "Available"
+          },
+          {
+            "code": "RO_MONETARY_CREDIT",
+            "name": "Indicatori monetari (M3, Credit neguvernamental)",
+            "source": "BNR / ECB",
+            "lag_days": 25,
+            "priority": "Available"
+          },
+          {
+            "code": "RO_ESI_BSSI",
+            "name": "Economic Sentiment Indicator (ESI) & Subindici (RO, EA20, DE)",
+            "source": "Eurostat / DG ECFIN (ei_bssi_m_r2)",
+            "lag_days": -2,
+            "priority": "P0"
+          },
+          {
+            "code": "RO_UNEMP_M",
+            "name": "Rata somajului BIM",
+            "source": "INSSE / Eurostat (une_rt_m)",
+            "lag_days": 30,
+            "priority": "Available"
+          },
+          {
+            "code": "RO_PPI_M",
+            "name": "Indicele Preturilor Productiei Industriale (IPPI)",
+            "source": "INSSE / Eurostat (sts_inpp_m)",
+            "lag_days": 32,
+            "priority": "Available"
+          }
+        ]
+      }
+    },
+    "drift": {
+      "overall_drift_status": "HEALTHY",
+      "trailing_window_quarters": 8,
+      "drift_table": [
+        {
+          "stage": "PRE_FLASH",
+          "model": "Ensemble_Trimmed",
+          "full_ex_covid_rmse": 1.2557,
+          "trailing_8q_rmse": 1.015,
+          "drift_ratio": 0.8083,
+          "in_mcs_90": true,
+          "mcs_p_value": 1.0,
+          "status": "OK"
+        },
+        {
+          "stage": "PRE_FLASH",
+          "model": "Ensemble_Causal_InvMSE",
+          "full_ex_covid_rmse": 1.2742,
+          "trailing_8q_rmse": 0.9915,
+          "drift_ratio": 0.7782,
+          "in_mcs_90": true,
+          "mcs_p_value": 0.536,
+          "status": "OK"
+        },
+        {
+          "stage": "PRE_FLASH",
+          "model": "Block_DFM",
+          "full_ex_covid_rmse": 1.33,
+          "trailing_8q_rmse": 1.0789,
+          "drift_ratio": 0.8112,
+          "in_mcs_90": true,
+          "mcs_p_value": 0.523,
+          "status": "OK"
+        },
+        {
+          "stage": "PRE_FLASH",
+          "model": "ElasticNet",
+          "full_ex_covid_rmse": 1.3461,
+          "trailing_8q_rmse": 1.0515,
+          "drift_ratio": 0.7812,
+          "in_mcs_90": true,
+          "mcs_p_value": 0.523,
+          "status": "OK"
+        },
+        {
+          "stage": "PRE_FLASH",
+          "model": "Bridge_Exp",
+          "full_ex_covid_rmse": 1.3918,
+          "trailing_8q_rmse": 1.1265,
+          "drift_ratio": 0.8094,
+          "in_mcs_90": true,
+          "mcs_p_value": 0.523,
+          "status": "OK"
+        },
+        {
+          "stage": "PRE_FLASH",
+          "model": "U_MIDAS",
+          "full_ex_covid_rmse": 1.4745,
+          "trailing_8q_rmse": 0.9156,
+          "drift_ratio": 0.621,
+          "in_mcs_90": true,
+          "mcs_p_value": 0.112,
+          "status": "OK"
+        },
+        {
+          "stage": "PRE_FLASH",
+          "model": "BVAR_GLP",
+          "full_ex_covid_rmse": 1.6258,
+          "trailing_8q_rmse": 1.265,
+          "drift_ratio": 0.7781,
+          "in_mcs_90": true,
+          "mcs_p_value": 0.112,
+          "status": "OK"
+        },
+        {
+          "stage": "PRE_FLASH",
+          "model": "AR1_Benchmark",
+          "full_ex_covid_rmse": 1.3538,
+          "trailing_8q_rmse": 1.2705,
+          "drift_ratio": 0.9385,
+          "in_mcs_90": true,
+          "mcs_p_value": 0.523,
+          "status": "OK"
+        },
+        {
+          "stage": "M3",
+          "model": "Ensemble_Trimmed",
+          "full_ex_covid_rmse": 1.2782,
+          "trailing_8q_rmse": 1.0424,
+          "drift_ratio": 0.8155,
+          "in_mcs_90": true,
+          "mcs_p_value": 1.0,
+          "status": "OK"
+        },
+        {
+          "stage": "M3",
+          "model": "Ensemble_Causal_InvMSE",
+          "full_ex_covid_rmse": 1.3019,
+          "trailing_8q_rmse": 1.018,
+          "drift_ratio": 0.7819,
+          "in_mcs_90": true,
+          "mcs_p_value": 0.609,
+          "status": "OK"
+        },
+        {
+          "stage": "M3",
+          "model": "Block_DFM",
+          "full_ex_covid_rmse": 1.373,
+          "trailing_8q_rmse": 1.0863,
+          "drift_ratio": 0.7912,
+          "in_mcs_90": true,
+          "mcs_p_value": 0.528,
+          "status": "OK"
+        },
+        {
+          "stage": "M3",
+          "model": "ElasticNet",
+          "full_ex_covid_rmse": 1.333,
+          "trailing_8q_rmse": 1.0315,
+          "drift_ratio": 0.7738,
+          "in_mcs_90": true,
+          "mcs_p_value": 0.609,
+          "status": "OK"
+        },
+        {
+          "stage": "M3",
+          "model": "Bridge_Exp",
+          "full_ex_covid_rmse": 1.4393,
+          "trailing_8q_rmse": 1.1737,
+          "drift_ratio": 0.8155,
+          "in_mcs_90": true,
+          "mcs_p_value": 0.528,
+          "status": "OK"
+        },
+        {
+          "stage": "M3",
+          "model": "U_MIDAS",
+          "full_ex_covid_rmse": 1.3686,
+          "trailing_8q_rmse": 0.898,
+          "drift_ratio": 0.6562,
+          "in_mcs_90": true,
+          "mcs_p_value": 0.528,
+          "status": "OK"
+        },
+        {
+          "stage": "M3",
+          "model": "BVAR_GLP",
+          "full_ex_covid_rmse": 1.4572,
+          "trailing_8q_rmse": 1.2358,
+          "drift_ratio": 0.848,
+          "in_mcs_90": true,
+          "mcs_p_value": 0.457,
+          "status": "OK"
+        },
+        {
+          "stage": "M3",
+          "model": "AR1_Benchmark",
+          "full_ex_covid_rmse": 1.3538,
+          "trailing_8q_rmse": 1.2705,
+          "drift_ratio": 0.9385,
+          "in_mcs_90": true,
+          "mcs_p_value": 0.528,
+          "status": "OK"
+        }
+      ],
+      "phase5_ex_covid_rmse_by_stage": {
+        "AR1_Benchmark": {
+          "M1": 1.344,
+          "M2": 1.3538,
+          "M3": 1.3538,
+          "PRE_FLASH": 1.3538
+        },
+        "BVAR_GLP": {
+          "M1": 1.3219,
+          "M2": 1.4572,
+          "M3": 1.4572,
+          "PRE_FLASH": 1.6258
+        },
+        "Block_DFM": {
+          "M1": 1.3521,
+          "M2": 1.3931,
+          "M3": 1.373,
+          "PRE_FLASH": 1.33
+        },
+        "Bridge_Exp": {
+          "M1": 1.244,
+          "M2": 1.3995,
+          "M3": 1.4393,
+          "PRE_FLASH": 1.3918
+        },
+        "ElasticNet": {
+          "M1": 1.3996,
+          "M2": 1.3456,
+          "M3": 1.333,
+          "PRE_FLASH": 1.3461
+        },
+        "Ensemble_Causal_InvMSE": {
+          "M1": 1.2876,
+          "M2": 1.3109,
+          "M3": 1.3019,
+          "PRE_FLASH": 1.2742
+        },
+        "Ensemble_Trimmed": {
+          "M1": 1.3056,
+          "M2": 1.294,
+          "M3": 1.2782,
+          "PRE_FLASH": 1.2557
+        },
+        "U_MIDAS": {
+          "M1": 1.4337,
+          "M2": 1.3676,
+          "M3": 1.3686,
+          "PRE_FLASH": 1.4745
+        }
+      },
+      "gar_validation": {
+        "n": 47,
+        "mean_gar_crps": 0.9432,
+        "cov_50_iqr": 0.5532,
+        "cov_80_p10_p90": 0.8085,
+        "var_05_kupiec": {
+          "n": 47,
+          "exceedances": 2,
+          "empirical_rate": 0.0426,
+          "nominal_rate": 0.05,
+          "lr_pof": 0.0577,
+          "p_value": 0.8102
+        },
+        "var_10_kupiec": {
+          "n": 47,
+          "exceedances": 5,
+          "empirical_rate": 0.1064,
+          "nominal_rate": 0.1,
+          "lr_pof": 0.0209,
+          "p_value": 0.8851
+        },
+        "contractions_count": 13,
+        "mean_prob_neg_on_contraction": 0.2572,
+        "mean_prob_neg_on_expansion": 0.2453
+      },
+      "gar_ex_covid_crps": 0.7532,
+      "bvar_pit_warning": "BVAR PIT indica intervale conservatoare la M1-M3 (std ~0.18-0.19) si bias EA20 la PRE_FLASH; in productie BVAR ruleaza neconditionat, iar riscul de coada este raportat prin benzile calibrate GaR.",
+      "prob_preflash_ex_covid": {
+        "n": 52,
+        "bvar_crps_mean": 0.9377,
+        "ar1_crps_mean": 0.7944,
+        "crps_skill_vs_ar1": -0.1804,
+        "bvar_pit": {
+          "n": 52.0,
+          "mean": 0.3928,
+          "std": 0.29,
+          "uniform_std_target": 0.2887,
+          "ks_stat": 0.2045,
+          "ks_p_value": 0.022,
+          "cov_50": 0.4615,
+          "cov_80": 0.7692,
+          "cov_90": 0.8077
+        },
+        "ar1_pit": {
+          "n": 52.0,
+          "mean": 0.4437,
+          "std": 0.2883,
+          "uniform_std_target": 0.2887,
+          "ks_stat": 0.181,
+          "ks_p_value": 0.058,
+          "cov_50": 0.5,
+          "cov_80": 0.7692,
+          "cov_90": 0.8654
+        }
+      }
+    }
+  }
+}

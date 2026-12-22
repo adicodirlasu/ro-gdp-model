@@ -1,0 +1,1360 @@
+{
+  "phase": "Phase 5 - Pseudo-Real-Time Backtesting & Statistical Validation",
+  "eval_window": "2013-Q1..2026-Q3",
+  "n_quarters_total": 55,
+  "n_quarters_ex_covid": 52,
+  "stages": [
+    "M1",
+    "M2",
+    "M3",
+    "PRE_FLASH"
+  ],
+  "runtime_seconds": 75.56,
+  "ex_covid_rmse_by_stage": {
+    "AR1_Benchmark": {
+      "M1": 1.344,
+      "M2": 1.3538,
+      "M3": 1.3538,
+      "PRE_FLASH": 1.3538
+    },
+    "BVAR_GLP": {
+      "M1": 1.3219,
+      "M2": 1.4572,
+      "M3": 1.4572,
+      "PRE_FLASH": 1.6258
+    },
+    "Block_DFM": {
+      "M1": 1.3521,
+      "M2": 1.3931,
+      "M3": 1.373,
+      "PRE_FLASH": 1.33
+    },
+    "Bridge_Exp": {
+      "M1": 1.244,
+      "M2": 1.3995,
+      "M3": 1.4393,
+      "PRE_FLASH": 1.3918
+    },
+    "ElasticNet": {
+      "M1": 1.3996,
+      "M2": 1.3456,
+      "M3": 1.333,
+      "PRE_FLASH": 1.3461
+    },
+    "Ensemble_Causal_InvMSE": {
+      "M1": 1.2876,
+      "M2": 1.3109,
+      "M3": 1.3019,
+      "PRE_FLASH": 1.2742
+    },
+    "Ensemble_Trimmed": {
+      "M1": 1.3056,
+      "M2": 1.294,
+      "M3": 1.2782,
+      "PRE_FLASH": 1.2557
+    },
+    "U_MIDAS": {
+      "M1": 1.4337,
+      "M2": 1.3676,
+      "M3": 1.3686,
+      "PRE_FLASH": 1.4745
+    }
+  },
+  "mcs_90": {
+    "M1": {
+      "Ex_COVID": {
+        "n_quarters": 52,
+        "mcs_90_survivors": [
+          "Bridge_Exp",
+          "Ensemble_Causal_InvMSE",
+          "Ensemble_Trimmed",
+          "BVAR_GLP",
+          "AR1_Benchmark",
+          "Block_DFM",
+          "ElasticNet"
+        ],
+        "ranking": [
+          {
+            "model": "Bridge_Exp",
+            "mse": 1.5476,
+            "mcs_p_value": 1.0,
+            "in_mcs_90": true
+          },
+          {
+            "model": "Ensemble_Causal_InvMSE",
+            "mse": 1.6579,
+            "mcs_p_value": 0.571,
+            "in_mcs_90": true
+          },
+          {
+            "model": "Ensemble_Trimmed",
+            "mse": 1.7047,
+            "mcs_p_value": 0.302,
+            "in_mcs_90": true
+          },
+          {
+            "model": "BVAR_GLP",
+            "mse": 1.7475,
+            "mcs_p_value": 0.571,
+            "in_mcs_90": true
+          },
+          {
+            "model": "AR1_Benchmark",
+            "mse": 1.8064,
+            "mcs_p_value": 0.302,
+            "in_mcs_90": true
+          },
+          {
+            "model": "Block_DFM",
+            "mse": 1.8282,
+            "mcs_p_value": 0.302,
+            "in_mcs_90": true
+          },
+          {
+            "model": "ElasticNet",
+            "mse": 1.9589,
+            "mcs_p_value": 0.184,
+            "in_mcs_90": true
+          },
+          {
+            "model": "U_MIDAS",
+            "mse": 2.0555,
+            "mcs_p_value": 0.003,
+            "in_mcs_90": false
+          }
+        ]
+      },
+      "Pre_COVID": {
+        "n_quarters": 28,
+        "mcs_90_survivors": [
+          "Bridge_Exp",
+          "Block_DFM",
+          "Ensemble_Trimmed",
+          "Ensemble_Causal_InvMSE",
+          "AR1_Benchmark",
+          "BVAR_GLP"
+        ],
+        "ranking": [
+          {
+            "model": "Bridge_Exp",
+            "mse": 1.3557,
+            "mcs_p_value": 1.0,
+            "in_mcs_90": true
+          },
+          {
+            "model": "Block_DFM",
+            "mse": 1.4586,
+            "mcs_p_value": 0.757,
+            "in_mcs_90": true
+          },
+          {
+            "model": "Ensemble_Trimmed",
+            "mse": 1.4846,
+            "mcs_p_value": 0.757,
+            "in_mcs_90": true
+          },
+          {
+            "model": "Ensemble_Causal_InvMSE",
+            "mse": 1.4929,
+            "mcs_p_value": 0.757,
+            "in_mcs_90": true
+          },
+          {
+            "model": "AR1_Benchmark",
+            "mse": 1.5083,
+            "mcs_p_value": 0.757,
+            "in_mcs_90": true
+          },
+          {
+            "model": "BVAR_GLP",
+            "mse": 1.5475,
+            "mcs_p_value": 0.757,
+            "in_mcs_90": true
+          },
+          {
+            "model": "ElasticNet",
+            "mse": 1.9902,
+            "mcs_p_value": 0.007,
+            "in_mcs_90": false
+          },
+          {
+            "model": "U_MIDAS",
+            "mse": 2.0512,
+            "mcs_p_value": 0.0,
+            "in_mcs_90": false
+          }
+        ]
+      },
+      "Post_COVID": {
+        "n_quarters": 23,
+        "mcs_90_survivors": [
+          "Ensemble_Causal_InvMSE",
+          "BVAR_GLP",
+          "Bridge_Exp",
+          "Ensemble_Trimmed",
+          "ElasticNet",
+          "U_MIDAS",
+          "AR1_Benchmark",
+          "Block_DFM"
+        ],
+        "ranking": [
+          {
+            "model": "Ensemble_Causal_InvMSE",
+            "mse": 1.4431,
+            "mcs_p_value": 1.0,
+            "in_mcs_90": true
+          },
+          {
+            "model": "BVAR_GLP",
+            "mse": 1.4977,
+            "mcs_p_value": 0.9,
+            "in_mcs_90": true
+          },
+          {
+            "model": "Bridge_Exp",
+            "mse": 1.4996,
+            "mcs_p_value": 0.9,
+            "in_mcs_90": true
+          },
+          {
+            "model": "Ensemble_Trimmed",
+            "mse": 1.5344,
+            "mcs_p_value": 0.181,
+            "in_mcs_90": true
+          },
+          {
+            "model": "ElasticNet",
+            "mse": 1.5665,
+            "mcs_p_value": 0.181,
+            "in_mcs_90": true
+          },
+          {
+            "model": "U_MIDAS",
+            "mse": 1.6175,
+            "mcs_p_value": 0.181,
+            "in_mcs_90": true
+          },
+          {
+            "model": "AR1_Benchmark",
+            "mse": 1.7446,
+            "mcs_p_value": 0.181,
+            "in_mcs_90": true
+          },
+          {
+            "model": "Block_DFM",
+            "mse": 1.7673,
+            "mcs_p_value": 0.181,
+            "in_mcs_90": true
+          }
+        ]
+      },
+      "Full_Sample": {
+        "n_quarters": 55,
+        "mcs_90_survivors": [
+          "Bridge_Exp",
+          "Ensemble_Causal_InvMSE",
+          "Block_DFM",
+          "Ensemble_Trimmed",
+          "U_MIDAS",
+          "ElasticNet",
+          "BVAR_GLP",
+          "AR1_Benchmark"
+        ],
+        "ranking": [
+          {
+            "model": "Bridge_Exp",
+            "mse": 2.0958,
+            "mcs_p_value": 1.0,
+            "in_mcs_90": true
+          },
+          {
+            "model": "Ensemble_Causal_InvMSE",
+            "mse": 2.7803,
+            "mcs_p_value": 0.486,
+            "in_mcs_90": true
+          },
+          {
+            "model": "Block_DFM",
+            "mse": 2.8087,
+            "mcs_p_value": 0.486,
+            "in_mcs_90": true
+          },
+          {
+            "model": "Ensemble_Trimmed",
+            "mse": 2.8344,
+            "mcs_p_value": 0.486,
+            "in_mcs_90": true
+          },
+          {
+            "model": "U_MIDAS",
+            "mse": 3.4348,
+            "mcs_p_value": 0.339,
+            "in_mcs_90": true
+          },
+          {
+            "model": "ElasticNet",
+            "mse": 3.6266,
+            "mcs_p_value": 0.339,
+            "in_mcs_90": true
+          },
+          {
+            "model": "BVAR_GLP",
+            "mse": 3.6769,
+            "mcs_p_value": 0.486,
+            "in_mcs_90": true
+          },
+          {
+            "model": "AR1_Benchmark",
+            "mse": 3.6914,
+            "mcs_p_value": 0.486,
+            "in_mcs_90": true
+          }
+        ]
+      }
+    },
+    "M2": {
+      "Ex_COVID": {
+        "n_quarters": 52,
+        "mcs_90_survivors": [
+          "Ensemble_Trimmed",
+          "Ensemble_Causal_InvMSE",
+          "ElasticNet",
+          "AR1_Benchmark",
+          "U_MIDAS",
+          "Block_DFM",
+          "Bridge_Exp",
+          "BVAR_GLP"
+        ],
+        "ranking": [
+          {
+            "model": "Ensemble_Trimmed",
+            "mse": 1.6746,
+            "mcs_p_value": 1.0,
+            "in_mcs_90": true
+          },
+          {
+            "model": "Ensemble_Causal_InvMSE",
+            "mse": 1.7185,
+            "mcs_p_value": 0.658,
+            "in_mcs_90": true
+          },
+          {
+            "model": "ElasticNet",
+            "mse": 1.8106,
+            "mcs_p_value": 0.658,
+            "in_mcs_90": true
+          },
+          {
+            "model": "AR1_Benchmark",
+            "mse": 1.8326,
+            "mcs_p_value": 0.658,
+            "in_mcs_90": true
+          },
+          {
+            "model": "U_MIDAS",
+            "mse": 1.8703,
+            "mcs_p_value": 0.658,
+            "in_mcs_90": true
+          },
+          {
+            "model": "Block_DFM",
+            "mse": 1.9407,
+            "mcs_p_value": 0.658,
+            "in_mcs_90": true
+          },
+          {
+            "model": "Bridge_Exp",
+            "mse": 1.9585,
+            "mcs_p_value": 0.658,
+            "in_mcs_90": true
+          },
+          {
+            "model": "BVAR_GLP",
+            "mse": 2.1234,
+            "mcs_p_value": 0.547,
+            "in_mcs_90": true
+          }
+        ]
+      },
+      "Pre_COVID": {
+        "n_quarters": 28,
+        "mcs_90_survivors": [
+          "Bridge_Exp",
+          "Ensemble_Causal_InvMSE",
+          "Ensemble_Trimmed",
+          "BVAR_GLP",
+          "AR1_Benchmark",
+          "Block_DFM"
+        ],
+        "ranking": [
+          {
+            "model": "Bridge_Exp",
+            "mse": 1.4612,
+            "mcs_p_value": 1.0,
+            "in_mcs_90": true
+          },
+          {
+            "model": "Ensemble_Causal_InvMSE",
+            "mse": 1.4714,
+            "mcs_p_value": 1.0,
+            "in_mcs_90": true
+          },
+          {
+            "model": "Ensemble_Trimmed",
+            "mse": 1.4735,
+            "mcs_p_value": 1.0,
+            "in_mcs_90": true
+          },
+          {
+            "model": "BVAR_GLP",
+            "mse": 1.5112,
+            "mcs_p_value": 0.989,
+            "in_mcs_90": true
+          },
+          {
+            "model": "AR1_Benchmark",
+            "mse": 1.5241,
+            "mcs_p_value": 0.989,
+            "in_mcs_90": true
+          },
+          {
+            "model": "Block_DFM",
+            "mse": 1.781,
+            "mcs_p_value": 0.32,
+            "in_mcs_90": true
+          },
+          {
+            "model": "ElasticNet",
+            "mse": 1.8336,
+            "mcs_p_value": 0.054,
+            "in_mcs_90": false
+          },
+          {
+            "model": "U_MIDAS",
+            "mse": 1.9552,
+            "mcs_p_value": 0.054,
+            "in_mcs_90": false
+          }
+        ]
+      },
+      "Post_COVID": {
+        "n_quarters": 23,
+        "mcs_90_survivors": [
+          "ElasticNet",
+          "U_MIDAS",
+          "Ensemble_Trimmed",
+          "Ensemble_Causal_InvMSE",
+          "Block_DFM"
+        ],
+        "ranking": [
+          {
+            "model": "ElasticNet",
+            "mse": 1.4346,
+            "mcs_p_value": 1.0,
+            "in_mcs_90": true
+          },
+          {
+            "model": "U_MIDAS",
+            "mse": 1.4869,
+            "mcs_p_value": 0.914,
+            "in_mcs_90": true
+          },
+          {
+            "model": "Ensemble_Trimmed",
+            "mse": 1.5006,
+            "mcs_p_value": 0.914,
+            "in_mcs_90": true
+          },
+          {
+            "model": "Ensemble_Causal_InvMSE",
+            "mse": 1.596,
+            "mcs_p_value": 0.785,
+            "in_mcs_90": true
+          },
+          {
+            "model": "Block_DFM",
+            "mse": 1.6894,
+            "mcs_p_value": 0.914,
+            "in_mcs_90": true
+          },
+          {
+            "model": "AR1_Benchmark",
+            "mse": 1.7943,
+            "mcs_p_value": 0.097,
+            "in_mcs_90": false
+          },
+          {
+            "model": "Bridge_Exp",
+            "mse": 2.1279,
+            "mcs_p_value": 0.075,
+            "in_mcs_90": false
+          },
+          {
+            "model": "BVAR_GLP",
+            "mse": 2.341,
+            "mcs_p_value": 0.097,
+            "in_mcs_90": false
+          }
+        ]
+      },
+      "Full_Sample": {
+        "n_quarters": 55,
+        "mcs_90_survivors": [
+          "Bridge_Exp",
+          "Ensemble_Causal_InvMSE",
+          "Ensemble_Trimmed",
+          "ElasticNet",
+          "Block_DFM",
+          "AR1_Benchmark",
+          "U_MIDAS",
+          "BVAR_GLP"
+        ],
+        "ranking": [
+          {
+            "model": "Bridge_Exp",
+            "mse": 2.9299,
+            "mcs_p_value": 1.0,
+            "in_mcs_90": true
+          },
+          {
+            "model": "Ensemble_Causal_InvMSE",
+            "mse": 3.0094,
+            "mcs_p_value": 0.981,
+            "in_mcs_90": true
+          },
+          {
+            "model": "Ensemble_Trimmed",
+            "mse": 3.0486,
+            "mcs_p_value": 0.981,
+            "in_mcs_90": true
+          },
+          {
+            "model": "ElasticNet",
+            "mse": 3.0815,
+            "mcs_p_value": 0.981,
+            "in_mcs_90": true
+          },
+          {
+            "model": "Block_DFM",
+            "mse": 3.1224,
+            "mcs_p_value": 0.981,
+            "in_mcs_90": true
+          },
+          {
+            "model": "AR1_Benchmark",
+            "mse": 3.7491,
+            "mcs_p_value": 0.701,
+            "in_mcs_90": true
+          },
+          {
+            "model": "U_MIDAS",
+            "mse": 3.859,
+            "mcs_p_value": 0.594,
+            "in_mcs_90": true
+          },
+          {
+            "model": "BVAR_GLP",
+            "mse": 4.0947,
+            "mcs_p_value": 0.563,
+            "in_mcs_90": true
+          }
+        ]
+      }
+    },
+    "M3": {
+      "Ex_COVID": {
+        "n_quarters": 52,
+        "mcs_90_survivors": [
+          "Ensemble_Trimmed",
+          "Ensemble_Causal_InvMSE",
+          "ElasticNet",
+          "AR1_Benchmark",
+          "U_MIDAS",
+          "Block_DFM",
+          "Bridge_Exp",
+          "BVAR_GLP"
+        ],
+        "ranking": [
+          {
+            "model": "Ensemble_Trimmed",
+            "mse": 1.6338,
+            "mcs_p_value": 1.0,
+            "in_mcs_90": true
+          },
+          {
+            "model": "Ensemble_Causal_InvMSE",
+            "mse": 1.695,
+            "mcs_p_value": 0.609,
+            "in_mcs_90": true
+          },
+          {
+            "model": "ElasticNet",
+            "mse": 1.7769,
+            "mcs_p_value": 0.609,
+            "in_mcs_90": true
+          },
+          {
+            "model": "AR1_Benchmark",
+            "mse": 1.8326,
+            "mcs_p_value": 0.528,
+            "in_mcs_90": true
+          },
+          {
+            "model": "U_MIDAS",
+            "mse": 1.8732,
+            "mcs_p_value": 0.528,
+            "in_mcs_90": true
+          },
+          {
+            "model": "Block_DFM",
+            "mse": 1.8851,
+            "mcs_p_value": 0.528,
+            "in_mcs_90": true
+          },
+          {
+            "model": "Bridge_Exp",
+            "mse": 2.0717,
+            "mcs_p_value": 0.528,
+            "in_mcs_90": true
+          },
+          {
+            "model": "BVAR_GLP",
+            "mse": 2.1234,
+            "mcs_p_value": 0.457,
+            "in_mcs_90": true
+          }
+        ]
+      },
+      "Pre_COVID": {
+        "n_quarters": 28,
+        "mcs_90_survivors": [
+          "Ensemble_Causal_InvMSE",
+          "Ensemble_Trimmed",
+          "Bridge_Exp",
+          "BVAR_GLP",
+          "AR1_Benchmark",
+          "Block_DFM"
+        ],
+        "ranking": [
+          {
+            "model": "Ensemble_Causal_InvMSE",
+            "mse": 1.4261,
+            "mcs_p_value": 1.0,
+            "in_mcs_90": true
+          },
+          {
+            "model": "Ensemble_Trimmed",
+            "mse": 1.4444,
+            "mcs_p_value": 0.959,
+            "in_mcs_90": true
+          },
+          {
+            "model": "Bridge_Exp",
+            "mse": 1.5071,
+            "mcs_p_value": 0.959,
+            "in_mcs_90": true
+          },
+          {
+            "model": "BVAR_GLP",
+            "mse": 1.5112,
+            "mcs_p_value": 0.959,
+            "in_mcs_90": true
+          },
+          {
+            "model": "AR1_Benchmark",
+            "mse": 1.5241,
+            "mcs_p_value": 0.959,
+            "in_mcs_90": true
+          },
+          {
+            "model": "Block_DFM",
+            "mse": 1.7734,
+            "mcs_p_value": 0.353,
+            "in_mcs_90": true
+          },
+          {
+            "model": "ElasticNet",
+            "mse": 1.7913,
+            "mcs_p_value": 0.016,
+            "in_mcs_90": false
+          },
+          {
+            "model": "U_MIDAS",
+            "mse": 1.9562,
+            "mcs_p_value": 0.016,
+            "in_mcs_90": false
+          }
+        ]
+      },
+      "Post_COVID": {
+        "n_quarters": 23,
+        "mcs_90_survivors": [
+          "ElasticNet",
+          "U_MIDAS",
+          "Ensemble_Trimmed",
+          "Ensemble_Causal_InvMSE",
+          "Block_DFM"
+        ],
+        "ranking": [
+          {
+            "model": "ElasticNet",
+            "mse": 1.4265,
+            "mcs_p_value": 1.0,
+            "in_mcs_90": true
+          },
+          {
+            "model": "U_MIDAS",
+            "mse": 1.4403,
+            "mcs_p_value": 0.98,
+            "in_mcs_90": true
+          },
+          {
+            "model": "Ensemble_Trimmed",
+            "mse": 1.4472,
+            "mcs_p_value": 0.98,
+            "in_mcs_90": true
+          },
+          {
+            "model": "Ensemble_Causal_InvMSE",
+            "mse": 1.5756,
+            "mcs_p_value": 0.645,
+            "in_mcs_90": true
+          },
+          {
+            "model": "Block_DFM",
+            "mse": 1.6597,
+            "mcs_p_value": 0.854,
+            "in_mcs_90": true
+          },
+          {
+            "model": "AR1_Benchmark",
+            "mse": 1.7943,
+            "mcs_p_value": 0.057,
+            "in_mcs_90": false
+          },
+          {
+            "model": "Bridge_Exp",
+            "mse": 2.202,
+            "mcs_p_value": 0.045,
+            "in_mcs_90": false
+          },
+          {
+            "model": "BVAR_GLP",
+            "mse": 2.341,
+            "mcs_p_value": 0.057,
+            "in_mcs_90": false
+          }
+        ]
+      },
+      "Full_Sample": {
+        "n_quarters": 55,
+        "mcs_90_survivors": [
+          "Bridge_Exp",
+          "ElasticNet",
+          "Ensemble_Causal_InvMSE",
+          "Ensemble_Trimmed",
+          "Block_DFM",
+          "AR1_Benchmark",
+          "BVAR_GLP",
+          "U_MIDAS"
+        ],
+        "ranking": [
+          {
+            "model": "Bridge_Exp",
+            "mse": 2.4139,
+            "mcs_p_value": 1.0,
+            "in_mcs_90": true
+          },
+          {
+            "model": "ElasticNet",
+            "mse": 2.7469,
+            "mcs_p_value": 0.827,
+            "in_mcs_90": true
+          },
+          {
+            "model": "Ensemble_Causal_InvMSE",
+            "mse": 2.7918,
+            "mcs_p_value": 0.827,
+            "in_mcs_90": true
+          },
+          {
+            "model": "Ensemble_Trimmed",
+            "mse": 2.8797,
+            "mcs_p_value": 0.827,
+            "in_mcs_90": true
+          },
+          {
+            "model": "Block_DFM",
+            "mse": 3.1524,
+            "mcs_p_value": 0.809,
+            "in_mcs_90": true
+          },
+          {
+            "model": "AR1_Benchmark",
+            "mse": 3.7491,
+            "mcs_p_value": 0.587,
+            "in_mcs_90": true
+          },
+          {
+            "model": "BVAR_GLP",
+            "mse": 4.0947,
+            "mcs_p_value": 0.557,
+            "in_mcs_90": true
+          },
+          {
+            "model": "U_MIDAS",
+            "mse": 4.1065,
+            "mcs_p_value": 0.557,
+            "in_mcs_90": true
+          }
+        ]
+      }
+    },
+    "PRE_FLASH": {
+      "Ex_COVID": {
+        "n_quarters": 52,
+        "mcs_90_survivors": [
+          "Ensemble_Trimmed",
+          "Ensemble_Causal_InvMSE",
+          "Block_DFM",
+          "ElasticNet",
+          "AR1_Benchmark",
+          "Bridge_Exp",
+          "U_MIDAS",
+          "BVAR_GLP"
+        ],
+        "ranking": [
+          {
+            "model": "Ensemble_Trimmed",
+            "mse": 1.5768,
+            "mcs_p_value": 1.0,
+            "in_mcs_90": true
+          },
+          {
+            "model": "Ensemble_Causal_InvMSE",
+            "mse": 1.6237,
+            "mcs_p_value": 0.536,
+            "in_mcs_90": true
+          },
+          {
+            "model": "Block_DFM",
+            "mse": 1.769,
+            "mcs_p_value": 0.523,
+            "in_mcs_90": true
+          },
+          {
+            "model": "ElasticNet",
+            "mse": 1.812,
+            "mcs_p_value": 0.523,
+            "in_mcs_90": true
+          },
+          {
+            "model": "AR1_Benchmark",
+            "mse": 1.8326,
+            "mcs_p_value": 0.523,
+            "in_mcs_90": true
+          },
+          {
+            "model": "Bridge_Exp",
+            "mse": 1.9371,
+            "mcs_p_value": 0.523,
+            "in_mcs_90": true
+          },
+          {
+            "model": "U_MIDAS",
+            "mse": 2.1743,
+            "mcs_p_value": 0.112,
+            "in_mcs_90": true
+          },
+          {
+            "model": "BVAR_GLP",
+            "mse": 2.6433,
+            "mcs_p_value": 0.112,
+            "in_mcs_90": true
+          }
+        ]
+      },
+      "Pre_COVID": {
+        "n_quarters": 28,
+        "mcs_90_survivors": [
+          "Ensemble_Trimmed",
+          "AR1_Benchmark",
+          "Ensemble_Causal_InvMSE",
+          "Bridge_Exp"
+        ],
+        "ranking": [
+          {
+            "model": "Ensemble_Trimmed",
+            "mse": 1.508,
+            "mcs_p_value": 1.0,
+            "in_mcs_90": true
+          },
+          {
+            "model": "AR1_Benchmark",
+            "mse": 1.5241,
+            "mcs_p_value": 0.97,
+            "in_mcs_90": true
+          },
+          {
+            "model": "Ensemble_Causal_InvMSE",
+            "mse": 1.527,
+            "mcs_p_value": 0.97,
+            "in_mcs_90": true
+          },
+          {
+            "model": "Bridge_Exp",
+            "mse": 1.5978,
+            "mcs_p_value": 0.97,
+            "in_mcs_90": true
+          },
+          {
+            "model": "ElasticNet",
+            "mse": 1.792,
+            "mcs_p_value": 0.031,
+            "in_mcs_90": false
+          },
+          {
+            "model": "Block_DFM",
+            "mse": 1.8812,
+            "mcs_p_value": 0.031,
+            "in_mcs_90": false
+          },
+          {
+            "model": "BVAR_GLP",
+            "mse": 2.0131,
+            "mcs_p_value": 0.031,
+            "in_mcs_90": false
+          },
+          {
+            "model": "U_MIDAS",
+            "mse": 2.3364,
+            "mcs_p_value": 0.002,
+            "in_mcs_90": false
+          }
+        ]
+      },
+      "Post_COVID": {
+        "n_quarters": 23,
+        "mcs_90_survivors": [
+          "U_MIDAS",
+          "ElasticNet",
+          "Ensemble_Trimmed",
+          "Block_DFM",
+          "Ensemble_Causal_InvMSE",
+          "AR1_Benchmark",
+          "Bridge_Exp",
+          "BVAR_GLP"
+        ],
+        "ranking": [
+          {
+            "model": "U_MIDAS",
+            "mse": 1.5251,
+            "mcs_p_value": 1.0,
+            "in_mcs_90": true
+          },
+          {
+            "model": "ElasticNet",
+            "mse": 1.5643,
+            "mcs_p_value": 0.795,
+            "in_mcs_90": true
+          },
+          {
+            "model": "Ensemble_Trimmed",
+            "mse": 1.6048,
+            "mcs_p_value": 0.795,
+            "in_mcs_90": true
+          },
+          {
+            "model": "Block_DFM",
+            "mse": 1.7091,
+            "mcs_p_value": 0.795,
+            "in_mcs_90": true
+          },
+          {
+            "model": "Ensemble_Causal_InvMSE",
+            "mse": 1.7353,
+            "mcs_p_value": 0.361,
+            "in_mcs_90": true
+          },
+          {
+            "model": "AR1_Benchmark",
+            "mse": 1.7943,
+            "mcs_p_value": 0.361,
+            "in_mcs_90": true
+          },
+          {
+            "model": "Bridge_Exp",
+            "mse": 2.2308,
+            "mcs_p_value": 0.171,
+            "in_mcs_90": true
+          },
+          {
+            "model": "BVAR_GLP",
+            "mse": 3.2515,
+            "mcs_p_value": 0.171,
+            "in_mcs_90": true
+          }
+        ]
+      },
+      "Full_Sample": {
+        "n_quarters": 55,
+        "mcs_90_survivors": [
+          "Ensemble_Trimmed",
+          "Ensemble_Causal_InvMSE",
+          "Bridge_Exp",
+          "ElasticNet",
+          "AR1_Benchmark",
+          "U_MIDAS",
+          "Block_DFM",
+          "BVAR_GLP"
+        ],
+        "ranking": [
+          {
+            "model": "Ensemble_Trimmed",
+            "mse": 1.7497,
+            "mcs_p_value": 1.0,
+            "in_mcs_90": true
+          },
+          {
+            "model": "Ensemble_Causal_InvMSE",
+            "mse": 1.8276,
+            "mcs_p_value": 0.462,
+            "in_mcs_90": true
+          },
+          {
+            "model": "Bridge_Exp",
+            "mse": 2.7611,
+            "mcs_p_value": 0.462,
+            "in_mcs_90": true
+          },
+          {
+            "model": "ElasticNet",
+            "mse": 2.9379,
+            "mcs_p_value": 0.462,
+            "in_mcs_90": true
+          },
+          {
+            "model": "AR1_Benchmark",
+            "mse": 3.7491,
+            "mcs_p_value": 0.462,
+            "in_mcs_90": true
+          },
+          {
+            "model": "U_MIDAS",
+            "mse": 4.7453,
+            "mcs_p_value": 0.462,
+            "in_mcs_90": true
+          },
+          {
+            "model": "Block_DFM",
+            "mse": 4.8567,
+            "mcs_p_value": 0.462,
+            "in_mcs_90": true
+          },
+          {
+            "model": "BVAR_GLP",
+            "mse": 7.6402,
+            "mcs_p_value": 0.462,
+            "in_mcs_90": true
+          }
+        ]
+      }
+    }
+  },
+  "probabilistic_evaluation": {
+    "M1": {
+      "Ex_COVID": {
+        "n": 52,
+        "bvar_crps_mean": 0.8949,
+        "ar1_crps_mean": 0.8103,
+        "crps_skill_vs_ar1": -0.1044,
+        "bvar_pit": {
+          "n": 52.0,
+          "mean": 0.4813,
+          "std": 0.1729,
+          "uniform_std_target": 0.2887,
+          "ks_stat": 0.2149,
+          "ks_p_value": 0.0138,
+          "cov_50": 0.8269,
+          "cov_80": 0.9808,
+          "cov_90": 1.0
+        },
+        "ar1_pit": {
+          "n": 52.0,
+          "mean": 0.4495,
+          "std": 0.2634,
+          "uniform_std_target": 0.2887,
+          "ks_stat": 0.1597,
+          "ks_p_value": 0.1263,
+          "cov_50": 0.6154,
+          "cov_80": 0.8462,
+          "cov_90": 0.9038
+        }
+      },
+      "Full_Sample": {
+        "n": 55,
+        "bvar_crps_mean": 1.0684,
+        "ar1_crps_mean": 1.0064,
+        "crps_skill_vs_ar1": -0.0617,
+        "bvar_pit": {
+          "n": 55.0,
+          "mean": 0.4844,
+          "std": 0.1911,
+          "uniform_std_target": 0.2887,
+          "ks_stat": 0.188,
+          "ks_p_value": 0.0356,
+          "cov_50": 0.7818,
+          "cov_80": 0.9636,
+          "cov_90": 0.9818
+        },
+        "ar1_pit": {
+          "n": 55.0,
+          "mean": 0.4602,
+          "std": 0.2812,
+          "uniform_std_target": 0.2887,
+          "ks_stat": 0.1382,
+          "ks_p_value": 0.2226,
+          "cov_50": 0.5818,
+          "cov_80": 0.8,
+          "cov_90": 0.8545
+        }
+      }
+    },
+    "M2": {
+      "Ex_COVID": {
+        "n": 52,
+        "bvar_crps_mean": 0.9213,
+        "ar1_crps_mean": 0.7944,
+        "crps_skill_vs_ar1": -0.1597,
+        "bvar_pit": {
+          "n": 52.0,
+          "mean": 0.4584,
+          "std": 0.1893,
+          "uniform_std_target": 0.2887,
+          "ks_stat": 0.2198,
+          "ks_p_value": 0.0109,
+          "cov_50": 0.8269,
+          "cov_80": 0.9423,
+          "cov_90": 0.9808
+        },
+        "ar1_pit": {
+          "n": 52.0,
+          "mean": 0.4437,
+          "std": 0.2883,
+          "uniform_std_target": 0.2887,
+          "ks_stat": 0.181,
+          "ks_p_value": 0.058,
+          "cov_50": 0.5,
+          "cov_80": 0.7692,
+          "cov_90": 0.8654
+        }
+      },
+      "Full_Sample": {
+        "n": 55,
+        "bvar_crps_mean": 1.0971,
+        "ar1_crps_mean": 0.9897,
+        "crps_skill_vs_ar1": -0.1085,
+        "bvar_pit": {
+          "n": 55.0,
+          "mean": 0.4569,
+          "std": 0.2012,
+          "uniform_std_target": 0.2887,
+          "ks_stat": 0.2069,
+          "ks_p_value": 0.0153,
+          "cov_50": 0.8,
+          "cov_80": 0.9273,
+          "cov_90": 0.9636
+        },
+        "ar1_pit": {
+          "n": 55.0,
+          "mean": 0.4545,
+          "std": 0.3034,
+          "uniform_std_target": 0.2887,
+          "ks_stat": 0.1604,
+          "ks_p_value": 0.1054,
+          "cov_50": 0.4727,
+          "cov_80": 0.7273,
+          "cov_90": 0.8364
+        }
+      }
+    },
+    "M3": {
+      "Ex_COVID": {
+        "n": 52,
+        "bvar_crps_mean": 0.9213,
+        "ar1_crps_mean": 0.7944,
+        "crps_skill_vs_ar1": -0.1597,
+        "bvar_pit": {
+          "n": 52.0,
+          "mean": 0.4584,
+          "std": 0.1893,
+          "uniform_std_target": 0.2887,
+          "ks_stat": 0.2198,
+          "ks_p_value": 0.0109,
+          "cov_50": 0.8269,
+          "cov_80": 0.9423,
+          "cov_90": 0.9808
+        },
+        "ar1_pit": {
+          "n": 52.0,
+          "mean": 0.4437,
+          "std": 0.2883,
+          "uniform_std_target": 0.2887,
+          "ks_stat": 0.181,
+          "ks_p_value": 0.058,
+          "cov_50": 0.5,
+          "cov_80": 0.7692,
+          "cov_90": 0.8654
+        }
+      },
+      "Full_Sample": {
+        "n": 55,
+        "bvar_crps_mean": 1.0971,
+        "ar1_crps_mean": 0.9897,
+        "crps_skill_vs_ar1": -0.1085,
+        "bvar_pit": {
+          "n": 55.0,
+          "mean": 0.4569,
+          "std": 0.2012,
+          "uniform_std_target": 0.2887,
+          "ks_stat": 0.2069,
+          "ks_p_value": 0.0153,
+          "cov_50": 0.8,
+          "cov_80": 0.9273,
+          "cov_90": 0.9636
+        },
+        "ar1_pit": {
+          "n": 55.0,
+          "mean": 0.4545,
+          "std": 0.3034,
+          "uniform_std_target": 0.2887,
+          "ks_stat": 0.1604,
+          "ks_p_value": 0.1054,
+          "cov_50": 0.4727,
+          "cov_80": 0.7273,
+          "cov_90": 0.8364
+        }
+      }
+    },
+    "PRE_FLASH": {
+      "Ex_COVID": {
+        "n": 52,
+        "bvar_crps_mean": 0.9377,
+        "ar1_crps_mean": 0.7944,
+        "crps_skill_vs_ar1": -0.1804,
+        "bvar_pit": {
+          "n": 52.0,
+          "mean": 0.3928,
+          "std": 0.29,
+          "uniform_std_target": 0.2887,
+          "ks_stat": 0.2045,
+          "ks_p_value": 0.022,
+          "cov_50": 0.4615,
+          "cov_80": 0.7692,
+          "cov_90": 0.8077
+        },
+        "ar1_pit": {
+          "n": 52.0,
+          "mean": 0.4437,
+          "std": 0.2883,
+          "uniform_std_target": 0.2887,
+          "ks_stat": 0.181,
+          "ks_p_value": 0.058,
+          "cov_50": 0.5,
+          "cov_80": 0.7692,
+          "cov_90": 0.8654
+        }
+      },
+      "Full_Sample": {
+        "n": 55,
+        "bvar_crps_mean": 1.2553,
+        "ar1_crps_mean": 0.9897,
+        "crps_skill_vs_ar1": -0.2684,
+        "bvar_pit": {
+          "n": 55.0,
+          "mean": 0.402,
+          "std": 0.3009,
+          "uniform_std_target": 0.2887,
+          "ks_stat": 0.1796,
+          "ks_p_value": 0.0504,
+          "cov_50": 0.4545,
+          "cov_80": 0.7455,
+          "cov_90": 0.7818
+        },
+        "ar1_pit": {
+          "n": 55.0,
+          "mean": 0.4545,
+          "std": 0.3034,
+          "uniform_std_target": 0.2887,
+          "ks_stat": 0.1604,
+          "ks_p_value": 0.1054,
+          "cov_50": 0.4727,
+          "cov_80": 0.7273,
+          "cov_90": 0.8364
+        }
+      }
+    }
+  },
+  "gar_oos_evaluation": {
+    "window": "2015-Q1..2026-Q3",
+    "results": {
+      "Full_2015_2026": {
+        "n": 47,
+        "mean_gar_crps": 0.9432,
+        "cov_50_iqr": 0.5532,
+        "cov_80_p10_p90": 0.8085,
+        "var_05_kupiec": {
+          "n": 47,
+          "exceedances": 2,
+          "empirical_rate": 0.0426,
+          "nominal_rate": 0.05,
+          "lr_pof": 0.0577,
+          "p_value": 0.8102
+        },
+        "var_10_kupiec": {
+          "n": 47,
+          "exceedances": 5,
+          "empirical_rate": 0.1064,
+          "nominal_rate": 0.1,
+          "lr_pof": 0.0209,
+          "p_value": 0.8851
+        },
+        "contractions_count": 13,
+        "mean_prob_neg_on_contraction": 0.2572,
+        "mean_prob_neg_on_expansion": 0.2453
+      },
+      "Ex_COVID": {
+        "n": 44,
+        "mean_gar_crps": 0.7532,
+        "cov_50_iqr": 0.5909,
+        "cov_80_p10_p90": 0.8636,
+        "var_05_kupiec": {
+          "n": 44,
+          "exceedances": 2,
+          "empirical_rate": 0.0455,
+          "nominal_rate": 0.05,
+          "lr_pof": 0.0197,
+          "p_value": 0.8883
+        },
+        "var_10_kupiec": {
+          "n": 44,
+          "exceedances": 4,
+          "empirical_rate": 0.0909,
+          "nominal_rate": 0.1,
+          "lr_pof": 0.0415,
+          "p_value": 0.8385
+        },
+        "contractions_count": 12,
+        "mean_prob_neg_on_contraction": 0.2511,
+        "mean_prob_neg_on_expansion": 0.2338
+      }
+    }
+  },
+  "recent_causal_ensemble_weights_preflash": {
+    "Block_DFM": 0.2513,
+    "U_MIDAS": 0.2374,
+    "Bridge_Exp": 0.14,
+    "ElasticNet": 0.2257,
+    "BVAR_GLP": 0.1456
+  }
+}

@@ -1,0 +1,25 @@
+# Large raw & local bitemporal database files (>100 MB GitHub limit)
+data/raw/
+data/vintage/*.sqlite
+data/vintage/*.sqlite-shm
+data/vintage/*.sqlite-wal
+data/vintage/*.csv
+
+# Local logs & intermediate HTML wrappers
+outputs/production/cron.log
+outputs/presentation/charts/*.html
+outputs/paper/
+
+# Python / OS artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+.pytest_cache/
+# OS & OneDrive conflict copies
+.DS_Store
+*-Adrian*Mac mini*
+*-Desktop-adicodirlasu*
+*.env
+.env

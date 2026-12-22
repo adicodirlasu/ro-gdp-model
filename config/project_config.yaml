@@ -1,0 +1,108 @@
+project:
+  name: "Romania GDP Nowcasting & Forecasting System"
+  phase: "Phase 6 - Operational Production Pipeline & Governance Completed"
+  version: "6.0.0"
+  owner: "Macro Forecasting Team"
+  timezone: "Europe/Bucharest"
+
+target:
+  primary:
+    id: "RO_GDP_QOQ_SCA"
+    description: "Cresterea trimestriala a PIB real ajustat sezonier si calendaristic (% QoQ)"
+    formula: "delta_log_x_100"
+    onedrive_matrix: "CON104Q"
+    onedrive_column: "Q_SA_VOL2020_GDP"
+    eurostat_dataset: "namq_10_gdp"
+    eurostat_filter:
+      geo: "RO"
+      na_item: "B1GQ"
+      unit: "CLV_PCH_PRE"
+      s_adj: "SCA"
+  secondary:
+    - id: "RO_GDP_NON_AGRI_QOQ_SCA"
+      description: "PIB real non-agricol (Total minus VAB Agricultura A)"
+    - id: "RO_GDP_YOY_SCA"
+      description: "Cresterea anuala trimestriala (% YoY)"
+    - id: "RO_GDP_ANNUAL_PCT"
+      description: "Cresterea anuala a PIB cu descompunere carry-over effect"
+    - id: "RO_GVA_4_SECTORS"
+      description: "VAB Industrie (B-E), Constructii (F), Comert & Servicii (G-U), Agricultura (A)"
+    - id: "RO_EXPENDITURE_COMPONENTS"
+      description: "Consum gospodarii (P31_S14), Consum guv. (P3_S13), FBCF (P51G), Export (P6), Import (P7)"
+
+horizons:
+  nowcast_eval_points:
+    - code: "M1"
+      description: "Ziua ~15 a lunii 1 din trimestrul T0"
+    - code: "M2"
+      description: "Ziua ~15 a lunii 2 din trimestrul T0"
+    - code: "M3"
+      description: "Ziua ~15 a lunii 3 din trimestrul T0"
+    - code: "PRE_FLASH"
+      description: "Ziua T+35..40 dupa incheierea T0 (inainte de Semnal INS T+45)"
+  forecast_quarters_ahead: 8
+  scenario_quarters_ahead: 12
+
+benchmarks_and_kpis:
+  baseline_models:
+    - "AR(1)"
+    - "SARIMA(1,0,0)(1,0,0)_4"
+  evaluation_windows:
+    min_oos_quarters: 40
+    subperiods:
+      - name: "pre_covid"
+        start: "2011-Q1"
+        end: "2019-Q4"
+      - name: "post_covid"
+        start: "2021-Q1"
+        end: "2026-Q3"
+  targets:
+    rel_rmsfe_pre_flash_max: 0.85
+    rel_rmsfe_m2_m3_max: 0.90
+    rel_rmsfe_t_plus_1_max: 0.92
+    min_directional_accuracy: 0.70
+    stat_tests:
+      - "Clark-West (nested vs AR1)"
+      - "Diebold-Mariano (non-nested)"
+      - "Model Confidence Set (MCS)"
+
+existing_data_sources:
+  onedrive_macro_dir: "/Users/adicodirlasu/Library/CloudStorage/OneDrive-Personal/My Work/Professional/AI/Codex/Date macro"
+  onedrive_files:
+    macro_workbook: "Date_macro_financiare.xlsx"
+    macro_monthly_csv: "Date_macro_financiare.csv"
+    macro_daily_csv: "Date_macro_financiare_zilnic.csv"
+    opcom_spot_xlsx: "Preturi_zilnice_energie_OPCOM.xlsx"
+    opcom_forward_xlsx: "Preturi_zilnice_contracte_termen_OPCOM.xlsx"
+    bnr_govbonds_xlsx: "Preturi_zilnice_titluri_stat_BNR.xlsx"
+    dax_daily_csv: "preturi_zilnice_ajustate_DAX_10_ani.csv"
+  google_drive:
+    root_folder_name: "AI/Data"
+    root_folder_id: "1MObkfOEdRVbw3wzDjiyPqAiFX-PdIOQ_"
+    subfolders:
+      date_pib: "1YQwILRKkocotZipmKO8amlJxrXFjaOFm"
+      sector_bancar: "1vVO3h6U9ZYw2yzt2KXK7fOYuNtgY-dzz"
+      sector_extern: "1hjxCgGV06RzUW8X323u1AY9oDWOu_x15"
+      executie_bugetara: "1HrvuvuYhW0_iwr9ekoEcubKoO29OVQ_B"
+      datorie_publica: "1lxC1hMvCR4mCHLLK7s4oMjzUe7MFZf53"
+      fixed_income: "11c0vuJhSLjC1xAn0KVfmhU_gEzKsqfsW"
+      date_obligatiuni_ron: "1651sHELtvSZeEZpA0GJ0obA2uTaoogxf"
+      date_obligatiuni_valuta: "1NT2Gh3bhn2vt0wwMxeOHHkKKwVRAiqn6"
+      date_inflatie: "17dqX21Eob9r0KiSJ0GofvR95AzmBvZ1j"
+      data_opcom: "1OQFxK-LEQ6CUjGis-UkL_cyf6MEMMIJZ"
+      data_eex: "11vzPD3m8m59v8gVDNUlJXR7xfYsDsP8p"
+
+api_endpoints_phase2:
+  eurostat_base: "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data"
+  ins_tempo_base: "http://statistici.insse.ro:8077/tempo-ins"
+  ecb_sdmx_base: "https://data-api.ecb.europa.eu/service/data"
+  bnr_fx_xml: "https://www.bnr.ro/nbrfxrates.xml"
+
+governance:
+  vintage_db_engine: "sqlite"
+  vintage_db_path: "data/vintage/macro_vintage.sqlite"
+  seasonal_adjustment_standard: "JDemetra+ (TRAMO/SEATS)"
+  covid_outlier_handling:
+    bvar: "Lenza-Primiceri (2022) volatility scaling 2020Q2-2020Q4"
+    dfm_midas: "Dummy / robust down-weighting 2020Q2-2020Q3"
+  expert_overlay_audit: true

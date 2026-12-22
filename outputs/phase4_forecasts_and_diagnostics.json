@@ -1,0 +1,530 @@
+{
+  "forecast_origin": "2026-12-06",
+  "nowcast_quarter": "2026-Q4",
+  "nowcast_2026_Q4_by_model": {
+    "AR1": 0.8057,
+    "SAR14": 0.8488,
+    "U_MIDAS": 0.6736,
+    "Bridge_GVA": 0.551,
+    "Bridge_Exp": 1.0815,
+    "Block_DFM": -0.5374,
+    "BVAR_GLP": 0.5693,
+    "ElasticNet": 0.4697,
+    "Panel_CEE_ML": 0.4463
+  },
+  "ensemble_nowcast_2026_Q4": {
+    "inverse_mse_weighted": 0.4205,
+    "trimmed_mean": 0.542,
+    "final_ensemble": 0.4812
+  },
+  "ensemble_quarterly_path": {
+    "2026-Q4": 0.4812,
+    "2027-Q1": 0.9031,
+    "2027-Q2": 0.4992,
+    "2027-Q3": 0.4973,
+    "2027-Q4": 0.6165,
+    "2028-Q1": 0.5869,
+    "2028-Q2": 0.6882,
+    "2028-Q3": 0.8368,
+    "2028-Q4": 0.8116
+  },
+  "annual_gdp_and_carryover": {
+    "Ensemble": {
+      "annual_growth_pct": {
+        "2025": 0.8,
+        "2026": -0.2,
+        "2027": 3.12,
+        "2028": 2.59
+      },
+      "carry_over_into_2027_pp": 1.4,
+      "carry_over_into_2028_pp": 0.84
+    },
+    "BVAR_GLP": {
+      "annual_growth_pct": {
+        "2025": 0.8,
+        "2026": -0.17,
+        "2027": 2.51,
+        "2028": 2.4
+      },
+      "carry_over_into_2027_pp": 1.47,
+      "carry_over_into_2028_pp": 0.74
+    },
+    "AR1": {
+      "annual_growth_pct": {
+        "2025": 0.8,
+        "2026": -0.11,
+        "2027": 3.96,
+        "2028": 3.65
+      },
+      "carry_over_into_2027_pp": 1.65,
+      "carry_over_into_2028_pp": 1.35
+    },
+    "BVAR_Adverse_EA20": {
+      "annual_growth_pct": {
+        "2025": 0.8,
+        "2026": -0.24,
+        "2027": 1.28,
+        "2028": 1.84
+      },
+      "carry_over_into_2027_pp": 1.25,
+      "carry_over_into_2028_pp": 0.13
+    },
+    "BVAR_Favorable_EA20": {
+      "annual_growth_pct": {
+        "2025": 0.8,
+        "2026": -0.16,
+        "2027": 3.84,
+        "2028": 2.96
+      },
+      "carry_over_into_2027_pp": 1.51,
+      "carry_over_into_2028_pp": 1.38
+    }
+  },
+  "models_detail": {
+    "AR1": {
+      "model": "AR(1)_Benchmark",
+      "params": {
+        "const": 0.972,
+        "phi": -0.0792
+      },
+      "in_sample_rmse": 2.2421,
+      "forecasts": {
+        "2026-Q4": 0.8057,
+        "2027-Q1": 0.9082,
+        "2027-Q2": 0.9001,
+        "2027-Q3": 0.9007,
+        "2027-Q4": 0.9007,
+        "2028-Q1": 0.9007,
+        "2028-Q2": 0.9007,
+        "2028-Q3": 0.9007,
+        "2028-Q4": 0.9007
+      }
+    },
+    "SAR14": {
+      "model": "SAR(1,4)_Benchmark",
+      "forecasts": {
+        "2026-Q4": 0.8488,
+        "2027-Q1": 0.9029,
+        "2027-Q2": 0.9025,
+        "2027-Q3": 0.914,
+        "2027-Q4": 0.9068,
+        "2028-Q1": 0.9073,
+        "2028-Q2": 0.9073,
+        "2028-Q3": 0.9074,
+        "2028-Q4": 0.9073
+      }
+    },
+    "U_MIDAS": {
+      "model": "U-MIDAS_Ridge",
+      "train_quarters": 46,
+      "train_start": "2015-Q2",
+      "alpha": 100.0,
+      "forecasts": {
+        "2026-Q4": 0.6736
+      },
+      "observed_ragged_edge": {
+        "2026-10": 4,
+        "2026-11": 4,
+        "2026-12": 0
+      }
+    },
+    "Bridge": {
+      "bridge_gva": {
+        "forecasts": {
+          "2026-Q4": 0.551
+        },
+        "backcheck_q3": 0.0504,
+        "components_q4": {
+          "RO_GVA_IND_QOQ": 0.0813,
+          "RO_GVA_CONSTR_QOQ": -1.2436,
+          "RO_GVA_TRADE_QOQ": 1.8105,
+          "RO_GVA_ITC_QOQ": 0.9972,
+          "RO_GVA_AGRI_QOQ": 0.4859
+        },
+        "component_r2": {
+          "RO_GVA_IND_QOQ": 0.0941,
+          "RO_GVA_CONSTR_QOQ": 0.2452,
+          "RO_GVA_TRADE_QOQ": 0.7239,
+          "RO_GVA_ITC_QOQ": 0.3581,
+          "RO_GVA_AGRI_QOQ": 0.0
+        }
+      },
+      "bridge_expenditure": {
+        "forecasts": {
+          "2026-Q4": 1.0815
+        },
+        "backcheck_q3": 2.1112,
+        "components_q4_growth": {
+          "RO_HH_CONS_QOQ": 0.8802,
+          "RO_GOV_CONS_QOQ": -0.9062,
+          "RO_GFCF_QOQ": 4.0262,
+          "RO_EXP_QOQ": 1.1044,
+          "RO_IMP_QOQ": 1.718
+        },
+        "components_q4_pp_contrib": {
+          "RO_HH_CONS_QOQ": 0.5294,
+          "RO_GOV_CONS_QOQ": -0.1583,
+          "RO_GFCF_QOQ": 1.0134,
+          "RO_EXP_QOQ": 0.3887,
+          "RO_IMP_QOQ": -0.6917
+        },
+        "component_r2": {
+          "RO_HH_CONS_QOQ": 0.4045,
+          "RO_GOV_CONS_QOQ": 0.3659,
+          "RO_GFCF_QOQ": 0.4237,
+          "RO_EXP_QOQ": 0.8583,
+          "RO_IMP_QOQ": 0.7443
+        }
+      }
+    },
+    "Block_DFM": {
+      "model": "Block-DFM_EM_Kalman",
+      "n_monthly_series": 32,
+      "n_factors": 3,
+      "forecasts": {
+        "2026-Q4": -0.5374,
+        "2027-Q1": 1.4613
+      },
+      "news_decomposition_2026Q4": {
+        "baseline_at_2026_09": -0.4686,
+        "final_at_2026_11": -0.5374,
+        "total_news_revision_pp": -0.0688,
+        "steps": [
+          {
+            "news_block": "RO_Soft_ECFIN",
+            "indicators_updated_count": 14,
+            "sample_indicators": "RO_ESI_LVL_Z@2026-10, RO_ESI_LVL_Z@2026-11, RO_CONF_IND_LVL_Z@2026-10, RO_CONF_IND_LVL_Z@2026-11",
+            "nowcast_before": -0.4686,
+            "nowcast_after": -0.5177,
+            "impact_pp": -0.0491
+          },
+          {
+            "news_block": "RO_BCR_PMI",
+            "indicators_updated_count": 2,
+            "sample_indicators": "RO_BCR_PMI_LVL_Z@2026-10, RO_BCR_PMI_LVL_Z@2026-11",
+            "nowcast_before": -0.5177,
+            "nowcast_after": -0.5141,
+            "impact_pp": 0.0036
+          },
+          {
+            "news_block": "External_Soft",
+            "indicators_updated_count": 6,
+            "sample_indicators": "DE_IFO_CLIMATE_LVL_Z@2026-10, DE_IFO_CLIMATE_LVL_Z@2026-11, EA_ESI_LVL_Z@2026-10, EA_ESI_LVL_Z@2026-11",
+            "nowcast_before": -0.5141,
+            "nowcast_after": -0.5123,
+            "impact_pp": 0.0018
+          },
+          {
+            "news_block": "RO_Hard_Auto_Elec",
+            "indicators_updated_count": 3,
+            "sample_indicators": "RO_ELEC_LOAD_ADJ@2026-10, RO_CAR_REG_NEW@2026-10, RO_CAR_REG_NEW@2026-11",
+            "nowcast_before": -0.5123,
+            "nowcast_after": -0.5374,
+            "impact_pp": -0.0251
+          }
+        ]
+      },
+      "factor_latest_q": {
+        "2025-Q3": {
+          "DFM_F1": 0.7889,
+          "DFM_F2": 0.3022,
+          "DFM_F3": -0.0051
+        },
+        "2025-Q4": {
+          "DFM_F1": 0.8248,
+          "DFM_F2": 0.1563,
+          "DFM_F3": 0.2417
+        },
+        "2026-Q1": {
+          "DFM_F1": 0.8689,
+          "DFM_F2": 0.3925,
+          "DFM_F3": -0.4082
+        },
+        "2026-Q2": {
+          "DFM_F1": 0.9351,
+          "DFM_F2": 0.0756,
+          "DFM_F3": -0.3254
+        },
+        "2026-Q3": {
+          "DFM_F1": 0.7601,
+          "DFM_F2": -0.0055,
+          "DFM_F3": -0.7978
+        },
+        "2026-Q4": {
+          "DFM_F1": 0.6285,
+          "DFM_F2": -0.6766,
+          "DFM_F3": -0.586
+        }
+      }
+    },
+    "BVAR_GLP": {
+      "model": "BVAR_GLP_LenzaPrimiceri",
+      "variables": [
+        "RO_GDP_QOQ_SCA",
+        "RO_CPI_QOQ",
+        "RO_ROBOR_3M_LVL",
+        "RO_CREDIT_REAL_QOQ",
+        "RO_ESI_LVL_Z",
+        "EA20_GDP_QOQ_SCA"
+      ],
+      "sample": "2007-Q2..2026-Q3",
+      "optimal_lambda_glp": 0.2,
+      "marginal_log_likelihood": -658.53,
+      "forecasts": {
+        "2026-Q4": 0.5693,
+        "2027-Q1": 0.3448,
+        "2027-Q2": 0.4284,
+        "2027-Q3": 0.4261,
+        "2027-Q4": 0.5663,
+        "2028-Q1": 0.5315,
+        "2028-Q2": 0.6507,
+        "2028-Q3": 0.8255,
+        "2028-Q4": 0.7959
+      },
+      "fan_bands": {
+        "2026-Q4": {
+          "p10": -2.1921,
+          "p50": 0.5442,
+          "p90": 3.3157
+        },
+        "2027-Q1": {
+          "p10": -2.294,
+          "p50": 0.3355,
+          "p90": 3.1437
+        },
+        "2027-Q2": {
+          "p10": -2.2939,
+          "p50": 0.3203,
+          "p90": 3.068
+        },
+        "2027-Q3": {
+          "p10": -2.5691,
+          "p50": 0.4551,
+          "p90": 3.2364
+        },
+        "2027-Q4": {
+          "p10": -2.1844,
+          "p50": 0.5229,
+          "p90": 3.4475
+        },
+        "2028-Q1": {
+          "p10": -2.1677,
+          "p50": 0.4594,
+          "p90": 3.3088
+        },
+        "2028-Q2": {
+          "p10": -2.0665,
+          "p50": 0.7285,
+          "p90": 3.1719
+        },
+        "2028-Q3": {
+          "p10": -1.9901,
+          "p50": 0.8643,
+          "p90": 3.5612
+        },
+        "2028-Q4": {
+          "p10": -2.0906,
+          "p50": 0.8219,
+          "p90": 3.709
+        }
+      },
+      "conditional_scenarios": {
+        "adverse_ea20": {
+          "2026-Q4": 0.2849,
+          "2027-Q1": -0.0298,
+          "2027-Q2": -0.025,
+          "2027-Q3": 0.076,
+          "2027-Q4": 0.1367,
+          "2028-Q1": 0.4702,
+          "2028-Q2": 0.7876,
+          "2028-Q3": 0.8797,
+          "2028-Q4": 0.7552
+        },
+        "favorable_ea20": {
+          "2026-Q4": 0.6223,
+          "2027-Q1": 0.8195,
+          "2027-Q2": 1.0163,
+          "2027-Q3": 0.949,
+          "2027-Q4": 0.8671,
+          "2028-Q1": 0.7879,
+          "2028-Q2": 0.5182,
+          "2028-Q3": 0.5162,
+          "2028-Q4": 0.4571
+        }
+      }
+    },
+    "ElasticNet": {
+      "model": "ElasticNet_TimeSeriesCV",
+      "train_quarters": 74,
+      "l1_ratio": 0.1,
+      "alpha": 2.4005,
+      "nonzero_features_count": 29,
+      "top_features": [
+        [
+          "RO_UNEMP_SA",
+          -0.2099
+        ],
+        [
+          "RO_IPI_TOTAL_LAG1",
+          0.1863
+        ],
+        [
+          "EA20_IPI_LAG1",
+          0.1624
+        ],
+        [
+          "GLOBAL_BRENT_LAG1",
+          0.1507
+        ],
+        [
+          "DE_IPI_LAG1",
+          0.1217
+        ],
+        [
+          "RO_REAL_WAGE_BILL",
+          0.1086
+        ],
+        [
+          "RO_MF_TVA_REAL_LAG1",
+          0.1074
+        ],
+        [
+          "RO_CONF_IND_LVL_Z",
+          0.0903
+        ],
+        [
+          "COVID_DUMMY_2020Q2",
+          -0.0895
+        ],
+        [
+          "RO_CREDIT_TOTAL_REAL",
+          0.0869
+        ],
+        [
+          "RO_ESI_LVL_Z",
+          0.0628
+        ],
+        [
+          "DE_IPI",
+          0.0499
+        ]
+      ],
+      "forecasts": {
+        "2026-Q4": 0.4697
+      }
+    },
+    "Panel_CEE_ML": {
+      "model": "Panel_CEE_ML_Blend",
+      "panel_observations": 696,
+      "countries": [
+        "BG",
+        "CZ",
+        "DE",
+        "EA20",
+        "HU",
+        "PL",
+        "RO"
+      ],
+      "submodels": {
+        "HistGradientBoosting": 0.4496,
+        "Panel_Ridge": 0.4429
+      },
+      "forecasts": {
+        "2026-Q4": 0.4463
+      }
+    }
+  },
+  "mint_reconciliation_2026Q4": {
+    "ensemble_direct_gdp_q4": 0.4812,
+    "raw_expenditure_sum_q4": 1.0815,
+    "discrepancy_pp": -0.6003,
+    "reconciled_components_growth": {
+      "RO_HH_CONS_QOQ": 0.698,
+      "RO_GOV_CONS_QOQ": -1.463,
+      "RO_GFCF_QOQ": 3.7614,
+      "RO_EXP_QOQ": 0.6731,
+      "RO_IMP_QOQ": 2.1527
+    },
+    "reconciled_pp_contributions": {
+      "RO_HH_CONS_QOQ": 0.4198,
+      "RO_GOV_CONS_QOQ": -0.2556,
+      "RO_GFCF_QOQ": 0.9467,
+      "RO_EXP_QOQ": 0.2369,
+      "RO_IMP_QOQ": -0.8667
+    }
+  },
+  "growth_at_risk_2026Q4": {
+    "model": "Growth_at_Risk_QuantileReg",
+    "train_quarters": 75,
+    "forecast_quarter": "2026-Q4",
+    "quantiles": {
+      "p05": -3.3878,
+      "p10": -2.9215,
+      "p25": -0.6757,
+      "p50": 0.5635,
+      "p75": 2.0,
+      "p90": 3.065
+    },
+    "prob_contraction_lt_0": 0.3863
+  },
+  "preliminary_oos_evaluation": {
+    "eval_window": "2016-Q1..2026-Q3",
+    "models": {
+      "AR1": {
+        "n_quarters": 43,
+        "n_ex_covid": 40,
+        "rmse_full": 2.1571,
+        "rmse_ex_covid": 1.4931,
+        "mae_ex_covid": 1.1686,
+        "rel_rmsfe_ex_covid_vs_ar1": 1.0
+      },
+      "U_MIDAS": {
+        "n_quarters": 43,
+        "n_ex_covid": 40,
+        "rmse_full": 2.3684,
+        "rmse_ex_covid": 1.527,
+        "mae_ex_covid": 1.1431,
+        "rel_rmsfe_ex_covid_vs_ar1": 1.0227
+      },
+      "Bridge_Exp": {
+        "n_quarters": 43,
+        "n_ex_covid": 40,
+        "rmse_full": 1.8473,
+        "rmse_ex_covid": 1.546,
+        "mae_ex_covid": 1.1639,
+        "rel_rmsfe_ex_covid_vs_ar1": 1.0354
+      },
+      "Block_DFM": {
+        "n_quarters": 43,
+        "n_ex_covid": 40,
+        "rmse_full": 1.5909,
+        "rmse_ex_covid": 1.4285,
+        "mae_ex_covid": 1.1369,
+        "rel_rmsfe_ex_covid_vs_ar1": 0.9567
+      },
+      "BVAR_GLP": {
+        "n_quarters": 43,
+        "n_ex_covid": 40,
+        "rmse_full": 2.3314,
+        "rmse_ex_covid": 1.5576,
+        "mae_ex_covid": 1.14,
+        "rel_rmsfe_ex_covid_vs_ar1": 1.0432
+      },
+      "ElasticNet": {
+        "n_quarters": 43,
+        "n_ex_covid": 40,
+        "rmse_full": 1.8892,
+        "rmse_ex_covid": 1.4673,
+        "mae_ex_covid": 1.0556,
+        "rel_rmsfe_ex_covid_vs_ar1": 0.9827
+      }
+    },
+    "inv_mse_weights": {
+      "U_MIDAS": 0.1937,
+      "Bridge_Exp": 0.189,
+      "Block_DFM": 0.2213,
+      "BVAR_GLP": 0.1862,
+      "ElasticNet": 0.2098
+    }
+  }
+}

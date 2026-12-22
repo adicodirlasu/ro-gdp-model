@@ -1,0 +1,72 @@
+{
+  "sync_timestamp": "2026-12-16T09:01:55",
+  "onedrive": {
+    "status": "OK",
+    "source_dir": "/Users/adicodirlasu/Library/CloudStorage/OneDrive-Personal/My Work/Professional/AI/Codex/Date macro",
+    "updated": [
+      "Date_macro_financiare_zilnic.csv"
+    ],
+    "unchanged": [
+      "Date_macro_financiare.xlsx",
+      "Date_macro_financiare.csv",
+      "Preturi_zilnice_energie_OPCOM.xlsx",
+      "Preturi_zilnice_titluri_stat_BNR.xlsx"
+    ],
+    "missing": []
+  },
+  "gdrive": {
+    "status": "PARTIAL",
+    "downloaded_count": 29,
+    "downloaded": [
+      "date_pib/acoperire_eurostat.csv",
+      "date_pib/acoperire_ins.csv",
+      "date_pib/acoperire_public.csv",
+      "date_pib/acoperire_refinitiv.csv",
+      "date_pib/Date_PIB.xlsx",
+      "date_pib/fizic/consum_electric_lunar.csv",
+      "date_pib/fizic/consum_electric_zilnic.csv",
+      "date_pib/fizic/meteo_lunar_romania.csv",
+      "date_pib/fizic/meteo_zilnic_localitati.csv",
+      "date_pib/fizic/meteo_zilnic_romania.csv",
+      "date_pib/ins/comenzi_extern_2015_IND102J.csv",
+      "date_pib/ins/comenzi_extern_2021_IND102M.csv",
+      "date_pib/ins/comenzi_intern_2015_IND102I.csv",
+      "date_pib/ins/comenzi_intern_2021_IND102L.csv",
+      "date_pib/ins/comenzi_total_2015_IND102H.csv",
+      "date_pib/ins/comenzi_total_2021_IND102K.csv",
+      "date_pib/ins/innoptari_lunar_TUR105H.csv",
+      "date_pib/ins/masa_salariala_reala_lunar.csv",
+      "date_pib/ins/salariati_anual_caen3_FOM104I.csv",
+      "date_pib/ins/salariati_anual_FOM104D.csv",
+      "date_pib/ins/salariati_lunar_2026_buletin_INS.csv",
+      "date_pib/ins/salariati_lunar_caen3_FOM105I.csv",
+      "date_pib/ins/salariati_lunar_FOM105E.csv",
+      "date_pib/ins/salariu_net_lunar_caen3_FOM106G.csv",
+      "date_pib/ins/salariu_net_lunar_FOM106D.csv",
+      "date_pib/manifest_sha256.csv",
+      "date_pib/panel_lunar_cee.csv",
+      "date_pib/panel_trimestrial_cee.csv",
+      "date_pib/pib_romania_2026_q3.csv"
+    ],
+    "errors": [
+      "core_macro/Executie_bugetara_2006_prezent.xlsx: downloading: googleapi: Error 403: Quota exceeded for quota metric 'Queries' and limit 'Previous quota: Requests per minute' of service 'drive.googleapis.com' for consumer 'project_number:1071006060591'.\nDetails:\n[\n  {\n    \"@type\": \"type.googleapis.com/google.rpc.ErrorInfo\",\n    \"domain\": \"googleapis.com\",\n    \"metadata\": {\n      \"consumer\": \"projects/1071006060591\",\n      \"quota_limit\": \"defaultPerMinutePerProject\",\n      \"quota_limit_value\": \"12000\",\n      \"quota_location\": \"global\",\n      \"quota_metric\": \"drive.googleapis.com/default\",\n      \"quota_unit\": \"1/min/{project}\",\n      \"service\": \"drive.googleapis.com\"\n    },\n    \"reason\": \"RATE_LIMIT_EXCEEDED\"\n  },\n  {\n    \"@type\": \"type.googleapis.com/google.rpc.Help\",\n    \"links\": [\n      {\n        \"description\": \"Request a higher quota limit.\",\n        \"url\": \"https://cloud.google.com/docs/quotas/help/request_increase\"\n      }\n    ]\n  }\n]\n, rateLimitExceeded",
+      "core_macro/Sector_bancar_Romania.xlsx: downloading: googleapi: Error 403: Quota exceeded for quota metric 'Queries' and limit 'Previous quota: Requests per minute' of service 'drive.googleapis.com' for consumer 'project_number:1071006060591'.\nDetails:\n[\n  {\n    \"@type\": \"type.googleapis.com/google.rpc.ErrorInfo\",\n    \"domain\": \"googleapis.com\",\n    \"metadata\": {\n      \"consumer\": \"projects/1071006060591\",\n      \"quota_limit\": \"defaultPerMinutePerProject\",\n      \"quota_limit_value\": \"12000\",\n      \"quota_location\": \"global\",\n      \"quota_metric\": \"drive.googleapis.com/default\",\n      \"quota_unit\": \"1/min/{project}\",\n      \"service\": \"drive.googleapis.com\"\n    },\n    \"reason\": \"RATE_LIMIT_EXCEEDED\"\n  },\n  {\n    \"@type\": \"type.googleapis.com/google.rpc.Help\",\n    \"links\": [\n      {\n        \"description\": \"Request a higher quota limit.\",\n        \"url\": \"https://cloud.google.com/docs/quotas/help/request_increase\"\n      }\n    ]\n  }\n]\n, rateLimitExceeded",
+      "core_macro/Sector_extern_Romania.xlsx: downloading: googleapi: Error 403: Quota exceeded for quota metric 'Queries' and limit 'Previous quota: Requests per minute' of service 'drive.googleapis.com' for consumer 'project_number:1071006060591'.\nDetails:\n[\n  {\n    \"@type\": \"type.googleapis.com/google.rpc.ErrorInfo\",\n    \"domain\": \"googleapis.com\",\n    \"metadata\": {\n      \"consumer\": \"projects/1071006060591\",\n      \"quota_limit\": \"defaultPerMinutePerProject\",\n      \"quota_limit_value\": \"12000\",\n      \"quota_location\": \"global\",\n      \"quota_metric\": \"drive.googleapis.com/default\",\n      \"quota_unit\": \"1/min/{project}\",\n      \"service\": \"drive.googleapis.com\"\n    },\n    \"reason\": \"RATE_LIMIT_EXCEEDED\"\n  },\n  {\n    \"@type\": \"type.googleapis.com/google.rpc.Help\",\n    \"links\": [\n      {\n        \"description\": \"Request a higher quota limit.\",\n        \"url\": \"https://cloud.google.com/docs/quotas/help/request_increase\"\n      }\n    ]\n  }\n]\n, rateLimitExceeded",
+      "date_pib/public: downloading: googleapi: Error 403: Quota exceeded for quota metric 'Queries' and limit 'Previous quota: Requests per minute' of service 'drive.googleapis.com' for consumer 'project_number:1071006060591'.\nDetails:\n[\n  {\n    \"@type\": \"type.googleapis.com/google.rpc.ErrorInfo\",\n    \"domain\": \"googleapis.com\",\n    \"metadata\": {\n      \"consumer\": \"projects/1071006060591\",\n      \"quota_limit\": \"defaultPerMinutePerProject\",\n      \"quota_limit_value\": \"12000\",\n      \"quota_location\": \"global\",\n      \"quota_metric\": \"drive.googleapis.com/default\",\n      \"quota_unit\": \"1/min/{project}\",\n      \"service\": \"drive.googleapis.com\",\n      \"window_start_time\": \"1797404514\"\n    },\n    \"reason\": \"RATE_LIMIT_EXCEEDED\"\n  },\n  {\n    \"@type\": \"type.googleapis.com/google.rpc.Help\",\n    \"links\": [\n      {\n        \"description\": \"Request a higher quota limit.\",\n        \"url\": \"https://cloud.google.com/docs/quotas/help/request_increase\"\n      }\n    ]\n  }\n]\n, rateLimitExceeded",
+      "date_pib/refinitiv: listing files: googleapi: Error 403: Quota exceeded for quota metric 'Queries' and limit 'Previous quota: Requests per minute' of service 'drive.googleapis.com' for consumer 'project_number:1071006060591'.\nDetails:\n[\n  {\n    \"@type\": \"type.googleapis.com/google.rpc.ErrorInfo\",\n    \"domain\": \"googleapis.com\",\n    \"metadata\": {\n      \"consumer\": \"projects/1071006060591\",\n      \"quota_limit\": \"defaultPerMinutePerProject\",\n      \"quota_limit_value\": \"12000\",\n      \"quota_location\": \"global\",\n      \"quota_metric\": \"drive.googleapis.com/default\",\n      \"quota_unit\": \"1/min/{project}\",\n      \"service\": \"drive.googleapis.com\",\n      \"window_start_time\": \"1797404514\"\n    },\n    \"reason\": \"RATE_LIMIT_EXCEEDED\"\n  },\n  {\n    \"@type\": \"type.googleapis.com/google.rpc.Help\",\n    \"links\": [\n      {\n        \"description\": \"Request a higher quota limit.\",\n        \"url\": \"https://cloud.google.com/docs/quotas/help/request_increase\"\n      }\n    ]\n  }\n]\n, rateLimitExceeded",
+      "date_pib: downloading: googleapi: Error 403: Quota exceeded for quota metric 'Queries' and limit 'Previous quota: Requests per minute' of service 'drive.googleapis.com' for consumer 'project_number:1071006060591'.\nDetails:\n[\n  {\n    \"@type\": \"type.googleapis.com/google.rpc.ErrorInfo\",\n    \"domain\": \"googleapis.com\",\n    \"metadata\": {\n      \"consumer\": \"projects/1071006060591\",\n      \"quota_limit\": \"defaultPerMinutePerProject\",\n      \"quota_limit_value\": \"12000\",\n      \"quota_location\": \"global\",\n      \"quota_metric\": \"drive.googleapis.com/default\",\n      \"quota_unit\": \"1/min/{project}\",\n      \"service\": \"drive.googleapis.com\",\n      \"window_start_time\": \"1797404514\"\n    },\n    \"reason\": \"RATE_LIMIT_EXCEEDED\"\n  },\n  {\n    \"@type\": \"type.googleapis.com/google.rpc.Help\",\n    \"links\": [\n      {\n        \"description\": \"Request a higher quota limit.\",\n        \"url\": \"https://cloud.google.com/docs/quotas/help/request_increase\"\n      }\n    ]\n  }\n]\n, rateLimitExceeded"
+    ]
+  },
+  "public_apis": {
+    "rows_fetched": 993,
+    "sources_status": {
+      "eurostat_namq_10_gdp": "OK",
+      "eurostat_ei_bssi_m_r2": "OK",
+      "eurostat_sts_inpr_m": "OK",
+      "eurostat_une_rt_m": "OK",
+      "bnr_fx_xml": "ERR: syntax error: line 1, column 0",
+      "open_meteo": "OK"
+    },
+    "output_csv": "/Users/adicodirlasu/Library/CloudStorage/OneDrive-Personal/My Work/Professional/AI/GDP Model/Gemini/data/raw/api_live/public_api_latest.csv"
+  }
+}

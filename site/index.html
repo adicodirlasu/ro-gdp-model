@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; object-src 'none'; base-uri 'self';" />
+  <title>RO-GDP / INS — Model Hibrid de Nowcasting și Prognoză a PIB-ului României</title>
+  <link rel="stylesheet" href="assets/style.css" />
+  <script src="assets/plotly.min.js" defer></script>
+  <script src="assets/charts_data.js" defer></script>
+  <script src="assets/app.js" defer></script>
+</head>
+<body class="lang-ro">
+  <nav class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#top">RO-GDP / INS <span class="tag"><span class="ro">ROMÂNIA</span><span class="en">ROMANIA</span></span></a>
+      <div class="nav-links">
+        <a href="#top"><span class="ro">Sumar</span><span class="en">Summary</span></a>
+        <a href="#dashboard"><span class="ro">Dashboard Interactiv</span><span class="en">Interactive Dashboard</span></a>
+        <a href="#simulator"><span class="ro">Simulator Șocuri</span><span class="en">Shock Simulator</span></a>
+        <a href="#metodologie"><span class="ro">Metodologie &amp; Validare</span><span class="en">Methodology &amp; Validation</span></a>
+        <a href="#descarcari"><span class="ro">Research Paper &amp; Descărcări</span><span class="en">Research Paper &amp; Downloads</span></a>
+        <a class="gh-btn" href="https://github.com/adicodirlasu/ro-gdp-model" target="_blank" rel="noopener">GitHub Repo</a>
+        <div class="lang-switch" role="group" aria-label="Language switch">
+          <button type="button" class="lang-btn active" id="btnLangRo">RO</button>
+          <button type="button" class="lang-btn" id="btnLangEn">EN</button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero" id="top">
+    <div class="hero-inner">
+      <div class="hero-badges">
+        <span class="hbadge ok"><span class="ro">Status Drift 8Q: HEALTHY | MCS 90% #1: Ensemble_Trimmed</span><span class="en">8Q Drift Status: HEALTHY | MCS 90% #1: Ensemble_Trimmed</span></span>
+        <span class="hbadge gold"><span class="ro">Block-DFM + U-MIDAS + Bridge MinT + BVAR Lenza–Primiceri + GaR</span><span class="en">Block-DFM + U-MIDAS + Bridge MinT + BVAR Lenza–Primiceri + GaR</span></span>
+        <span class="hbadge"><span class="ro">Vintage DB: 517.164 obs | 411 serii | 11 geografii</span><span class="en">Vintage DB: 517.164 obs | 411 series | 11 geos</span></span>
+        <span class="hbadge"><span class="ro">Actualizat: 2026-12-13 | Ultim PIB: 2026-Q3 (+2.00%) | Etapă: M2</span><span class="en">Updated: 2026-12-13 | Latest GDP: 2026-Q3 (+2.00%) | Stage: M2</span></span>
+      </div>
+      <h1><span class="ro">Model Hibrid Bitemporal de Nowcasting și Prognoză a PIB-ului României</span><span class="en">Hybrid Bitemporal GDP Nowcasting &amp; Forecasting Model for Romania</span></h1>
+      <p class="lead">
+        <span class="ro">Platformă econometrică și de machine learning actualizată lunar care combină 9 familii de modele pe fluxul real de comunicate (M1 → M2 → M3 → PRE_FLASH), reconciliere ierarhică exactă MinT pe utilizări, calibrare Growth-at-Risk și guvernanță strictă Expert Judgment Overlay (Pure vs. Final).</span>
+        <span class="en">Monthly-updated econometric and machine-learning platform combining 9 model families across the real-time release calendar (M1 → M2 → M3 → PRE_FLASH), exact MinT expenditure reconciliation, calibrated Growth-at-Risk tail quantiles, and strict Expert Judgment Overlay governance (Pure vs. Final).</span>
+      </p>
+      <div class="cta-row">
+        <a class="cta primary" href="#dashboard"><span class="ro">Explorează Dashboard-ul Interactiv</span><span class="en">Explore Interactive Dashboard</span></a>
+        <a class="cta secondary" href="downloads/Research_Paper_PIB_Romania.pdf" target="_blank" rel="noopener"><span class="ro">Descarcă Research Paper (PDF)</span><span class="en">Download Research Paper (PDF)</span></a>
+        <a class="cta outline" href="downloads/Prezentare_Model_PIB_Romania.pptx" download><span class="ro">Descarcă Prezentare (PPTX)</span><span class="en">Download Presentation (PPTX)</span></a>
+        <a class="cta outline" href="https://github.com/adicodirlasu/ro-gdp-model" target="_blank" rel="noopener"><span class="ro">Cod Sursă GitHub</span><span class="en">GitHub Source Code</span></a>
+      </div>
+      <div class="kpi-hero-grid">
+        <div class="kpi-hero-card">
+          <div class="lbl"><span class="ro">Nowcast 2026-Q4 (QoQ SCA)</span><span class="en">Nowcast 2026-Q4 (QoQ SCA)</span></div>
+          <div class="val">+0.49%</div>
+          <div class="sub"><span class="ro">Model Pur: +0.49% | Ultim INS (2026-Q3): +2.00%</span><span class="en">Pure Model: +0.49% | Latest INS (2026-Q3): +2.00%</span></div>
+        </div>
+        <div class="kpi-hero-card sky">
+          <div class="lbl"><span class="ro">Prognoză Anuală PIB (2026 / 2027)</span><span class="en">Annual GDP Forecast (2026 / 2027)</span></div>
+          <div class="val">-0.07% / +3.08%</div>
+          <div class="sub"><span class="ro">2028: +2.61% | Carry-Over 2027: +1.41 pp</span><span class="en">2028: +2.61% | 2027 Carry-Over: +1.41 pp</span></div>
+        </div>
+        <div class="kpi-hero-card red">
+          <div class="lbl"><span class="ro">Growth-at-Risk (2026-Q4)</span><span class="en">Growth-at-Risk (2026-Q4)</span></div>
+          <div class="val">35.7% <span style="font-size:13px;font-weight:600;color:#FCA5A5;">P(PIB&lt;0)</span></div>
+          <div class="sub"><span class="ro">VaR 5%: -3.40% | Acoperire OOS P10–P90: 80.8% (p=0.810)</span><span class="en">VaR 5%: -3.40% | OOS P10–P90 Cov.: 80.8% (p=0.810)</span></div>
+        </div>
+        <div class="kpi-hero-card green">
+          <div class="lbl"><span class="ro">Validare Pseudo-Real-Time (55Q × 4)</span><span class="en">Pseudo-Real-Time Backtest (55Q × 4)</span></div>
+          <div class="val">1.2557 pp</div>
+          <div class="sub"><span class="ro">RMSE PRE_FLASH vs AR(1) 1.3538 (-7,24%, CW p=0,0111)</span><span class="en">PRE_FLASH RMSE vs AR(1) 1.3538 (-7.24%, CW p=0.0111)</span></div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="sec" id="dashboard">
+      <h2 class="sec-title"><span class="ro">Dashboard Interactiv Multi-Model</span><span class="en">Interactive Multi-Model Dashboard</span></h2>
+      <p class="sec-sub"><span class="ro">Explorați prognozele trimestriale, conurile de incertitudine, decompunerea contabilă MinT, rezultatele backtest-ului Faza 5 și diagnosticele datelor.</span><span class="en">Explore quarterly trajectories, uncertainty fan charts, MinT accounting decompositions, Phase 5 backtest results, and data diagnostics.</span></p>
+
+      <div class="tab-bar" id="dashTabs">
+        <button type="button" class="tab-btn active" data-tab="t-scen"><span class="ro">Traiectorie &amp; Scenarii</span><span class="en">Trajectory &amp; Scenarios</span></button>
+        <button type="button" class="tab-btn" data-tab="t-fan"><span class="ro">Fan Charts &amp; Growth-at-Risk</span><span class="en">Fan Charts &amp; Growth-at-Risk</span></button>
+        <button type="button" class="tab-btn" data-tab="t-decomp"><span class="ro">MinT, News &amp; Ponderi</span><span class="en">MinT, News &amp; Weights</span></button>
+        <button type="button" class="tab-btn" data-tab="t-val"><span class="ro">Validare OOS &amp; Drift</span><span class="en">OOS Validation &amp; Drift</span></button>
+        <button type="button" class="tab-btn" data-tab="t-data"><span class="ro">Predictori EDA &amp; SA</span><span class="en">EDA Predictors &amp; SA</span></button>
+      </div>
+
+      <div id="t-scen" class="tab-pane active">
+        <div class="grid-2">
+          <div class="panel"><div id="fig_scen_qoq"></div></div>
+          <div class="panel"><div id="fig_annual_growth"></div></div>
+        </div>
+        <div class="grid-2">
+          <div class="panel"><div id="fig_t0_models"></div></div>
+          <div class="panel"><div id="fig_level_idx"></div></div>
+        </div>
+        <div class="panel">
+          <h3><span class="ro">Tabel Oficial de Prognoză Trimestrială (2026-Q4 – 2028-Q4, % QoQ SCA)</span><span class="en">Official Quarterly Forecast Table (2026-Q4 – 2028-Q4, % QoQ SCA)</span></h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th><span class="ro">Trimestru</span><span class="en">Quarter</span></th>
+                  <th>Ensemble Pure</th>
+                  <th>Ensemble Final</th>
+                  <th>Overlay Δ</th>
+                  <th>BVAR Uncond.</th>
+                  <th>BVAR P10–P90</th>
+                  <th><span class="ro">Advers EA20</span><span class="en">Adverse EA20</span></th>
+                  <th><span class="ro">Favorabil EA20</span><span class="en">Favorable EA20</span></th>
+                  <th>AR(1) Bench.</th>
+                </tr>
+              </thead>
+              <tbody><tr><td><code>2026-Q4</code></td><td><strong>+0.49%</strong></td><td><strong>+0.49%</strong></td><td>+0.00 pp</td><td>+0.58%</td><td>[-2.20%, +3.31%]</td><td>+0.29%</td><td>+0.62%</td><td>+0.82%</td></tr><tr><td><code>2027-Q1</code></td><td><strong>+0.85%</strong></td><td><strong>+0.85%</strong></td><td>+0.00 pp</td><td>+0.36%</td><td>[-2.27%, +3.16%]</td><td>-0.02%</td><td>+0.83%</td><td>+0.91%</td></tr><tr><td><code>2027-Q2</code></td><td><strong>+0.51%</strong></td><td><strong>+0.51%</strong></td><td>+0.00 pp</td><td>+0.44%</td><td>[-2.28%, +3.08%]</td><td>-0.02%</td><td>+1.02%</td><td>+0.90%</td></tr><tr><td><code>2027-Q3</code></td><td><strong>+0.50%</strong></td><td><strong>+0.50%</strong></td><td>+0.00 pp</td><td>+0.43%</td><td>[-2.55%, +3.24%]</td><td>+0.08%</td><td>+0.95%</td><td>+0.90%</td></tr><tr><td><code>2027-Q4</code></td><td><strong>+0.62%</strong></td><td><strong>+0.62%</strong></td><td>+0.00 pp</td><td>+0.57%</td><td>[-2.18%, +3.46%]</td><td>+0.14%</td><td>+0.87%</td><td>+0.90%</td></tr><tr><td><code>2028-Q1</code></td><td><strong>+0.59%</strong></td><td><strong>+0.59%</strong></td><td>+0.00 pp</td><td>+0.54%</td><td>[-2.16%, +3.32%]</td><td>+0.48%</td><td>+0.79%</td><td>+0.90%</td></tr><tr><td><code>2028-Q2</code></td><td><strong>+0.69%</strong></td><td><strong>+0.69%</strong></td><td>+0.00 pp</td><td>+0.66%</td><td>[-2.06%, +3.17%]</td><td>+0.79%</td><td>+0.52%</td><td>+0.90%</td></tr><tr><td><code>2028-Q3</code></td><td><strong>+0.84%</strong></td><td><strong>+0.84%</strong></td><td>+0.00 pp</td><td>+0.83%</td><td>[-1.98%, +3.55%]</td><td>+0.89%</td><td>+0.52%</td><td>+0.90%</td></tr><tr><td><code>2028-Q4</code></td><td><strong>+0.82%</strong></td><td><strong>+0.82%</strong></td><td>+0.00 pp</td><td>+0.80%</td><td>[-2.08%, +3.71%]</td><td>+0.76%</td><td>+0.46%</td><td>+0.90%</td></tr><tr class="row-annual"><td><span class="ro">Anual 2026 / 2027 / 2028</span><span class="en">Annual 2026 / 2027 / 2028</span></td><td colspan="2">-0.07% / +3.08% / +2.61%</td><td colspan="2">Carry-Over 2027: <strong>+1.41 pp</strong></td><td colspan="4"><span class="ro">Scenarii 2027: Advers 1.29% | Favorabil 3.85%</span><span class="en">2027 Scenarios: Adverse 1.29% | Favorable 3.85%</span></td></tr></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div id="t-fan" class="tab-pane">
+        <div class="panel">
+          <div class="controls">
+            <label for="fanScenSelect"><span class="ro">Selectați scenariul pentru conul BVAR P10–P90:</span><span class="en">Select scenario for BVAR P10–P90 fan chart:</span></label>
+            <select id="fanScenSelect">
+              <option value="baseline">Baseline</option>
+              <option value="adverse_ea20">Scenariu Advers EA20</option>
+              <option value="favorable_ea20">Scenariu Favorabil EA20</option>
+            </select>
+          </div>
+          <div id="fig_fan_bvar"></div>
+        </div>
+        <div class="grid-2">
+          <div class="panel"><div id="fig_gar_quantiles"></div></div>
+          <div class="panel"><div id="fig_prob_calib"></div></div>
+        </div>
+      </div>
+
+      <div id="t-decomp" class="tab-pane">
+        <div class="grid-2">
+          <div class="panel"><div id="fig_mint_contrib"></div></div>
+          <div class="panel"><div id="fig_news_waterfall"></div></div>
+        </div>
+        <div class="panel"><div id="fig_ens_weights"></div></div>
+      </div>
+
+      <div id="t-val" class="tab-pane">
+        <div class="panel">
+          <div class="controls">
+            <label for="oosSubSelect"><span class="ro">Selectați subperioada de backtest (2013-Q1 – 2026-Q3):</span><span class="en">Select backtest subperiod (2013-Q1 – 2026-Q3):</span></label>
+            <select id="oosSubSelect">
+              <option value="Ex_COVID">Ex-COVID (n=52)</option>
+              <option value="Post_COVID">Post-COVID (2021–2026)</option>
+              <option value="Pre_COVID">Pre-COVID (2013–2019)</option>
+              <option value="Full_Sample">Full Sample (n=55)</option>
+            </select>
+          </div>
+          <div class="grid-2">
+            <div><div id="fig_oos_rmse"></div></div>
+            <div><div id="fig_oos_rel"></div></div>
+          </div>
+        </div>
+        <div class="panel"><div id="fig_drift_monitor"></div></div>
+      </div>
+
+      <div id="t-data" class="tab-pane">
+        <div class="grid-2">
+          <div class="panel"><div id="fig_top_predictors"></div></div>
+          <div class="panel"><div id="fig_sa_diag"></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec" id="simulator">
+      <h2 class="sec-title"><span class="ro">Simulator Interactiv de Șocuri &amp; Expert Overlay</span><span class="en">Interactive Shock &amp; Expert Overlay Simulator</span></h2>
+      <p class="sec-sub"><span class="ro">Testați sensibilitatea traiectoriei PIB și a creșterilor anuale 2026–2028 la șocuri externe (EA20), monetare (ROBOR), fiscale (Overlay) sau agro-climatice în T3.</span><span class="en">Test the sensitivity of the GDP path and 2026–2028 annual growth rates to external (EA20), monetary (ROBOR), fiscal (Overlay), or Q3 agro-climatic shocks.</span></p>
+      <div class="sim-grid">
+        <div class="panel">
+          <div class="slider-group">
+            <div class="slider-head"><span><span class="ro">Δ Șoc Creștere EA20 (pp)</span><span class="en">Δ EA20 Growth Shock (pp)</span></span><span id="valEa20">+0.0 pp</span></div>
+            <input type="range" id="slEa20" min="-1.5" max="1.5" step="0.1" value="0" />
+          </div>
+          <div class="slider-group">
+            <div class="slider-head"><span><span class="ro">Δ Condiții Financiare / ROBOR 3M (bps)</span><span class="en">Δ Financial Conditions / ROBOR 3M (bps)</span></span><span id="valRobor">+0 bps</span></div>
+            <input type="range" id="slRobor" min="-200" max="250" step="25" value="0" />
+          </div>
+          <div class="slider-group">
+            <div class="slider-head"><span><span class="ro">Δ Expert Overlay Fiscal (primele 4Q, pp)</span><span class="en">Δ Fiscal Expert Overlay (first 4Q, pp)</span></span><span id="valOverlay">+0.00 pp</span></div>
+            <input type="range" id="slOverlay" min="-0.75" max="0.75" step="0.05" value="0" />
+          </div>
+          <div class="slider-group">
+            <div class="slider-head"><span><span class="ro">Δ Șoc Agricol T3 (pp)</span><span class="en">Δ Q3 Agricultural Shock (pp)</span></span><span id="valAgri">+0.0 pp</span></div>
+            <input type="range" id="slAgri" min="-2.0" max="1.5" step="0.1" value="0" />
+          </div>
+          <hr class="sim-divider" />
+          <div>
+            <button type="button" class="btn" id="btnPresetBase"><span class="ro">Baseline</span><span class="en">Baseline</span></button>
+            <button type="button" class="btn red" id="btnPresetAdverse"><span class="ro">Recesiune EA20</span><span class="en">EA20 Recession</span></button>
+            <button type="button" class="btn green" id="btnPresetStimulus"><span class="ro">Stimul / Relaxare</span><span class="en">Stimulus / Easing</span></button>
+            <button type="button" class="btn gold" id="btnPresetDrought"><span class="ro">Secetă T3</span><span class="en">Q3 Drought</span></button>
+          </div>
+          <div class="sim-kpi-row" id="simKpiRow"></div>
+        </div>
+        <div class="panel">
+          <div id="fig_simulator"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec" id="metodologie">
+      <h2 class="sec-title"><span class="ro">Metodologie, Arhitectură &amp; Validare Statistică</span><span class="en">Methodology, Architecture &amp; Statistical Validation</span></h2>
+      <p class="sec-sub"><span class="ro">Sistem modular în 5 straturi cu disciplină bitemporală SQLite, zero look-ahead bias și automatizare lunară.</span><span class="en">Five-layer modular architecture with bitemporal SQLite discipline, zero look-ahead bias, and monthly automation.</span></p>
+      <div class="arch-grid">
+        <div class="arch-card">
+          <h4><span class="ro">1. Date Bitemporale &amp; Preprocesare</span><span class="en">1. Bitemporal Data &amp; Preprocessing</span></h4>
+          <ul>
+            <li><span class="ro">SQLite Vintage DB (517.164 observații, 411 serii, 11 geografii).</span><span class="en">SQLite Vintage DB (517.164 observations, 411 series, 11 geos).</span></li>
+            <li><span class="ro">Corecție climatică electricitate (HDD18/CDD18, R² = 0,89–0,90).</span><span class="en">Electricity climate adjustment (HDD18/CDD18, R² = 0.89–0.90).</span></li>
+            <li><span class="ro">Ajustare sezonieră cu Paște Ortodox și mascare COVID-19.</span><span class="en">Seasonal adjustment with Orthodox Easter &amp; COVID-19 masking.</span></li>
+          </ul>
+        </div>
+        <div class="arch-card gold">
+          <h4><span class="ro">2. Suita Multi-Model (9 Familii)</span><span class="en">2. Multi-Model Suite (9 Families)</span></h4>
+          <ul>
+            <li><span class="ro">Nowcast: Block-DFM (EM + Kalman + News), U-MIDAS Ridge, Bridge Exp/GVA.</span><span class="en">Nowcast: Block-DFM (EM + Kalman + News), U-MIDAS Ridge, Bridge Exp/GVA.</span></li>
+            <li><span class="ro">Mediu-Termen &amp; ML: BVAR GLP + Lenza–Primiceri, ElasticNetCV, Panel CEE ML.</span><span class="en">Medium-Term &amp; ML: BVAR GLP + Lenza–Primiceri, ElasticNetCV, Panel CEE ML.</span></li>
+            <li><span class="ro">Reconciliere contabilă MinT și distribuții Growth-at-Risk.</span><span class="en">Exact MinT reconciliation &amp; Growth-at-Risk quantile distributions.</span></li>
+          </ul>
+        </div>
+        <div class="arch-card green">
+          <h4><span class="ro">3. Validare, Drift &amp; Overlay</span><span class="en">3. Validation, Drift &amp; Overlay</span></h4>
+          <ul>
+            <li><span class="ro">Backtest pseudo-real-time: 55 trimestre × 4 etape (M1 → PRE_FLASH).</span><span class="en">Pseudo-real-time backtest: 55 quarters × 4 stages (M1 → PRE_FLASH).</span></li>
+            <li><span class="ro">Teste DM-HLN, Clark–West, MCS 90%, CRPS, PIT și Kupiec POF.</span><span class="en">DM-HLN, Clark–West, 90% MCS, CRPS, PIT, and Kupiec POF tests.</span></li>
+            <li><span class="ro">Separare strictă Ensemble_Pure vs. Ensemble_Final în audit SQLite.</span><span class="en">Strict Ensemble_Pure vs. Ensemble_Final SQLite audit separation.</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h3><span class="ro">Ecuații Fundamentale ale Sistemului</span><span class="en">Core System Equations</span></h3>
+        <div class="eq-card">
+          <div>(1) Block-DFM:   z_m = Λ f_m + e_m,  e_m ~ N(0, R)  |  f_m = A f_{m-1} + η_m,  η_m ~ N(0, Q)  (EM + RTS Smoother + News)</div>
+          <div>(2) BVAR-GLP-LP: Y_t = c_0 + Σ_{ℓ=1..2} B_ℓ Y_{t-ℓ} + s_t ε_t,  s_t ∈ {8.0, 6.0, 2.5, 1.5, 1.0},  λ* = argmax ln p(Y | λ)</div>
+          <div>(3) MinT Recon.: ỹ_t = ŷ_t + W w (w' W w)^{-1} (y_t^{Ens} - w' ŷ_t),   s.t.  Σ w_c ỹ_{c,t} = y_t^{Ens}</div>
+          <div>(4) GaR Quant.:  Q_τ(y_t | z_t) = argmin Σ ρ_τ(y_s - z_s' θ) + α ||θ||_1   (rearranged monotonically, τ ∈ {0.05..0.90})</div>
+        </div>
+      </div>
+
+      <div class="preview-grid">
+        <div class="panel"><img class="preview-img" src="images/fig1_architecture.svg" alt="Arhitectura RO-GDP" /></div>
+        <div class="panel"><img class="preview-img" src="images/fig2_phase5_rmse.png" alt="Convergenta RMSE Faza 5" /></div>
+      </div>
+    </section>
+
+    <section class="sec" id="descarcari">
+      <h2 class="sec-title"><span class="ro">Research Paper, Prezentare &amp; Descărcări</span><span class="en">Research Paper, Presentation &amp; Downloads</span></h2>
+      <p class="sec-sub"><span class="ro">Toate artefactele reproduse automat la fiecare rulare lunară a modelului.</span><span class="en">All artifacts automatically regenerated during each monthly model update.</span></p>
+      <div class="dl-grid">
+        <div class="dl-card navy">
+          <div>
+            <h4><span class="ro">Research Paper Academic (PDF)</span><span class="en">Academic Research Paper (PDF)</span></h4>
+            <p><span class="ro">13 pagini A4: literatură (20 referințe), 18 ecuații MathML, date, teste statistice și rezultate complete.</span><span class="en">13 A4 pages: literature review (20 references), 18 MathML equations, data, statistical tests, and full results.</span></p>
+          </div>
+          <a class="dl-link" href="downloads/Research_Paper_PIB_Romania.pdf" target="_blank" rel="noopener"><span class="ro">Descarcă PDF</span><span class="en">Download PDF</span></a>
+        </div>
+        <div class="dl-card gold">
+          <div>
+            <h4><span class="ro">Prezentare Executivă (PPTX)</span><span class="en">Executive Presentation (PPTX)</span></h4>
+            <p><span class="ro">14 slide-uri 16:9 widescreen editabile OOXML cu tabele native și grafice High-DPI.</span><span class="en">14 editable 16:9 widescreen OOXML slides with native tables and high-DPI charts.</span></p>
+          </div>
+          <a class="dl-link" href="downloads/Prezentare_Model_PIB_Romania.pptx" download><span class="ro">Descarcă PPTX</span><span class="en">Download PPTX</span></a>
+        </div>
+        <div class="dl-card green">
+          <div>
+            <h4><span class="ro">Prognoze &amp; Metrici (CSV)</span><span class="en">Forecasts &amp; Metrics (CSV)</span></h4>
+            <p><span class="ro">Tabelul live 2026-Q4–2028-Q4 și toate metricile DM/CW/MCS ale backtest-ului Faza 5.</span><span class="en">Live 2026-Q4–2028-Q4 table and full Phase 5 DM/CW/MCS backtest metrics.</span></p>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <a class="dl-link" href="downloads/latest_forecast_table.csv" download>Forecast CSV</a>
+            <a class="dl-link" href="downloads/phase5_metrics_table.csv" download>Phase 5 CSV</a>
+          </div>
+        </div>
+        <div class="dl-card">
+          <div>
+            <h4><span class="ro">Buletin &amp; Dashboard Offline</span><span class="en">Bulletin &amp; Offline Dashboard</span></h4>
+            <p><span class="ro">Buletinul lunar executiv în Markdown și dashboard-ul HTML/SVG standalone.</span><span class="en">Monthly executive Markdown bulletin and standalone HTML/SVG dashboard.</span></p>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <a class="dl-link" href="downloads/buletin_lunar_prognoza_pib.md" download>Buletin MD</a>
+            <a class="dl-link" href="downloads/dashboard_pib_romania.html" target="_blank" rel="noopener">Dashboard SVG</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel panel-spaced">
+        <div class="bib-header">
+          <h3><span class="ro">Citare BibTeX</span><span class="en">BibTeX Citation</span></h3>
+          <button type="button" class="btn" id="btnCopyBib"><span class="ro">Copiază BibTeX</span><span class="en">Copy BibTeX</span></button>
+        </div>
+        <pre class="bib-box" id="bibText"></pre>
+        <span class="copy-status" id="copyStatus"></span>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p><strong>RO-GDP / INS</strong> — <span class="ro">Model Hibrid Bitemporal de Nowcasting și Prognoză a PIB-ului României (v6.0.0)</span><span class="en">Hybrid Bitemporal GDP Nowcasting &amp; Forecasting Model for Romania (v6.0.0)</span></p>
+    <p>
+      <a href="https://github.com/adicodirlasu/ro-gdp-model" target="_blank" rel="noopener">GitHub: ro-gdp-model</a> &nbsp;|&nbsp;
+      <a href="https://adicodirlasu.github.io/ro-inflation-model/" target="_blank" rel="noopener">RO-INFL / BNR</a> &nbsp;|&nbsp;
+      <a href="https://adicodirlasu.github.io/ro-macro-model/" target="_blank" rel="noopener">RO-MACRO / FPP-QPM</a>
+    </p>
+  </footer>
+</body>
+</html>
